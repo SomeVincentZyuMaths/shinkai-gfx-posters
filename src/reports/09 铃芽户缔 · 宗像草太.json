@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "file": "09 铃芽户缔 · 宗像草太.psd",
+    "width": 1800,
+    "height": 1800,
+    "depth": 8,
+    "color_mode": 3,
+    "groups": 6,
+    "layers": 30,
+    "warnings": [],
+    "group_names": [
+      "06  纸面与颗粒",
+      "05  字标与钥匙",
+      "04  撕纸与远景",
+      "03  人物与叠色",
+      "02  门框与轨迹",
+      "01  印刷底色"
+    ],
+    "types": {
+      "text": 0,
+      "smart": 4,
+      "vector_mask": 0,
+      "mask_record": 11
+    }
+  },
+  "preview": {
+    "size": [
+      1800,
+      1800
+    ],
+    "mode": "RGB",
+    "preview": {
+      "match": true,
+      "bounds": null,
+      "max_rgb_delta": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "allPixels": {
+    "file": "09 铃芽户缔 · 宗像草太.psd",
+    "step": 1,
+    "n": 9720000,
+    "pixels": 3240000,
+    "nonIdenticalChannels": 0,
+    "max": 0,
+    "mae": 0
+  },
+  "sha256": {
+    "09 铃芽户缔 · 宗像草太.psd": "565dbbbe8e52d8c2b88cca0b024c8e182c6355a914ad90674fd358407e218f92",
+    "09 铃芽户缔 · 宗像草太.png": "f5cbf43af252dffd4a2badd186767b58b23acd7bbce68da0d180b37cc038eecc"
+  }
+}

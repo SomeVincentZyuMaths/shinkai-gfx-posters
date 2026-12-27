@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "file": "03 你的名字 · 宫水三叶.psd",
+    "width": 1800,
+    "height": 1800,
+    "depth": 8,
+    "color_mode": 3,
+    "groups": 6,
+    "layers": 31,
+    "warnings": [],
+    "group_names": [
+      "06  纸面与颗粒",
+      "05  大气与散焦",
+      "04  字标与红线",
+      "03  人物与印刷",
+      "02  纸月和轨道",
+      "01  黄昏的天空"
+    ],
+    "types": {
+      "text": 0,
+      "smart": 3,
+      "vector_mask": 0,
+      "mask_record": 11
+    }
+  },
+  "preview": {
+    "size": [
+      1800,
+      1800
+    ],
+    "mode": "RGB",
+    "preview": {
+      "match": true,
+      "bounds": null,
+      "max_rgb_delta": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "allPixels": {
+    "file": "03 你的名字 · 宫水三叶.psd",
+    "step": 1,
+    "n": 9720000,
+    "pixels": 3240000,
+    "nonIdenticalChannels": 0,
+    "max": 0,
+    "mae": 0
+  },
+  "sha256": {
+    "03 你的名字 · 宫水三叶.psd": "27aedfb7bb4354e193e58397c1c1a53830490bff0ab549ea0225aa48f9e81172",
+    "03 你的名字 · 宫水三叶.png": "ffd2298e9a863b3f43ffa78fe64bc4376397607ccb8e9d677d681ecd33adf6a7"
+  }
+}

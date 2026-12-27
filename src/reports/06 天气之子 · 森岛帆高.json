@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "file": "06 天气之子 · 森岛帆高.psd",
+    "width": 1800,
+    "height": 1800,
+    "depth": 8,
+    "color_mode": 3,
+    "groups": 6,
+    "layers": 26,
+    "warnings": [],
+    "group_names": [
+      "06  纸面与颗粒",
+      "05  字与水波",
+      "04  雨声",
+      "03  人物",
+      "02  侧逆光",
+      "01  云海"
+    ],
+    "types": {
+      "text": 0,
+      "smart": 3,
+      "vector_mask": 0,
+      "mask_record": 4
+    }
+  },
+  "preview": {
+    "size": [
+      1800,
+      1800
+    ],
+    "mode": "RGB",
+    "preview": {
+      "match": true,
+      "bounds": null,
+      "max_rgb_delta": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "allPixels": {
+    "file": "06 天气之子 · 森岛帆高.psd",
+    "step": 1,
+    "n": 9720000,
+    "pixels": 3240000,
+    "nonIdenticalChannels": 0,
+    "max": 0,
+    "mae": 0
+  },
+  "sha256": {
+    "06 天气之子 · 森岛帆高.psd": "7b6f85717e13242f509bb46589674676115884d7fdd4071c2df82ade64952b6e",
+    "06 天气之子 · 森岛帆高.png": "8bba8f48bd98482da15c9731c8d02f5f7d89b750e6ca086a175e0508bb105fba"
+  }
+}

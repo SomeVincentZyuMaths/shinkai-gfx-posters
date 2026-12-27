@@ -1,0 +1,66 @@
+{
+  "k0.jpg": {
+    "url": "https://www.kiminona.com/images/top/main_vsl01.jpg",
+    "sha256": "fd34fc53804a23d1efbbe4754ab85e0dded59290e70361160d310dc6c9ef4c40"
+  },
+  "k1.jpg": {
+    "url": "https://www.kiminona.com/images/top/main_vsl02.jpg",
+    "sha256": "032fafcd72fff3e5936385a43ffc2d6f67bdbd14b22fb771002c71575bd5eb40"
+  },
+  "k7.png": {
+    "url": "https://www.kiminona.com/images/top/intro_vsl.png",
+    "sha256": "75d76a283485c4ede124d2b091e82258b1ec0da334ebca98a2c09c9761137266"
+  },
+  "t0.jpg": {
+    "url": "https://tenkinoko.com/assets/images/top/v.jpg",
+    "sha256": "ecc8ced660f60591f1fb29942c1b950e9b11fd6c9b0ec66975c22fcb38baf251"
+  },
+  "tn2.jpg": {
+    "url": "https://tenkinoko.com/assets/images/news/image2.jpg",
+    "sha256": "2f34648a76959dc980b24e9c11aa806b2b3b3e877d18787053c4d015217a3153"
+  },
+  "tn3.jpg": {
+    "url": "https://tenkinoko.com/assets/images/news/image3.jpg",
+    "sha256": "a60bc783e977c369a5d2f146189a3cbffe4a305a978cb58ee559e04c75dd0904"
+  },
+  "tn4.jpg": {
+    "url": "https://tenkinoko.com/assets/images/news/image4.jpg",
+    "sha256": "1d891a073221bdc2520de599dca89eb0582c52fb29ee37cf527f8b39a3c4628a"
+  },
+  "s0.jpg": {
+    "url": "https://suzume-tojimari-movie.jp/assets/images/ver3/top/v-pc.jpg",
+    "sha256": "fe0d600f3a0c535e5c179bf28a51e78687aeecbb6ac2f06ac4509525617377ec"
+  },
+  "s3.jpg": {
+    "url": "https://suzume-tojimari-movie.jp/assets/images/ver3/story/v-pc.jpg",
+    "sha256": "2c3477e0f74b17b2db3c2e04f982540ea055d371e6e24148cd100fe5348a6b3d"
+  },
+  "s4.jpg": {
+    "url": "https://suzume-tojimari-movie.jp/assets/images/ver3/character/image1.jpg",
+    "sha256": "a1a01b3496684466cc8ea45da7cbb6b21f02671f6377d717e086cfb2540663b1"
+  },
+  "s5.jpg": {
+    "url": "https://suzume-tojimari-movie.jp/assets/images/ver3/character/image2.jpg",
+    "sha256": "64071967de4963b128ec85c623f300341b51c54066fd25072100dfe9ee4858e1"
+  },
+  "bod.ttf": {
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/bodonimoda/BodoniModa-Italic%5Bopsz%2Cwght%5D.ttf",
+    "sha256": "dfff1619f8f6871c6372f8855b67211f9a73b4e93d45aca868cd8f46a48622de"
+  },
+  "corm.ttf": {
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantgaramond/CormorantGaramond-Italic%5Bwght%5D.ttf",
+    "sha256": "0f48ea6abb2084537854f7174c470991a463b13036309e3b50a81511611c530d"
+  },
+  "cormr.ttf": {
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantgaramond/CormorantGaramond%5Bwght%5D.ttf",
+    "sha256": "b20b7d9626dd956b2c5e558692ad328b1f19e3275e2782db4fa07670d83f35e0"
+  },
+  "pinyon.ttf": {
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/pinyonscript/PinyonScript-Regular.ttf",
+    "sha256": "4aab130a6ed27f8b8117738c84a5602edf9300cdcc0651a9a65bf96f451ac29a"
+  },
+  "ship.ttf": {
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/shipporimincho/ShipporiMincho-SemiBold.ttf",
+    "sha256": "bc7925544894a91466449adb73c6d943f50c3e53eb1c74d0673fe2dbafcd4d2d"
+  }
+}

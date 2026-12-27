@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "file": "05 天气之子 · 云间放晴.psd",
+    "width": 1800,
+    "height": 1800,
+    "depth": 8,
+    "color_mode": 3,
+    "groups": 6,
+    "layers": 19,
+    "warnings": [],
+    "group_names": [
+      "06  纸面与颗粒",
+      "05  乘风",
+      "04  日光显影",
+      "03  碎云与太阳雨",
+      "02  天台",
+      "01  云层断面"
+    ],
+    "types": {
+      "text": 0,
+      "smart": 3,
+      "vector_mask": 0,
+      "mask_record": 5
+    }
+  },
+  "preview": {
+    "size": [
+      1800,
+      1800
+    ],
+    "mode": "RGB",
+    "preview": {
+      "match": true,
+      "bounds": null,
+      "max_rgb_delta": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "allPixels": {
+    "file": "05 天气之子 · 云间放晴.psd",
+    "step": 1,
+    "n": 9720000,
+    "pixels": 3240000,
+    "nonIdenticalChannels": 0,
+    "max": 0,
+    "mae": 0
+  },
+  "sha256": {
+    "05 天气之子 · 云间放晴.psd": "29a2d512fcf66b8b00de2fb1dcbdba176536487898464372ca33b1fafd259bcd",
+    "05 天气之子 · 云间放晴.png": "779923a402553622445eab20f4898cd80da516d7c7ffbc6facb94911c6ab214b"
+  }
+}

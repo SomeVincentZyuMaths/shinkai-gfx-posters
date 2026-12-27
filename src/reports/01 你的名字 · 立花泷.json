@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "file": "01 你的名字 · 立花泷.psd",
+    "width": 1800,
+    "height": 1800,
+    "depth": 8,
+    "color_mode": 3,
+    "groups": 6,
+    "layers": 27,
+    "warnings": [],
+    "group_names": [
+      "06  纸面与颗粒",
+      "05  大气与散焦",
+      "04  字标与红线",
+      "03  人物与印刷",
+      "02  纸月和轨道",
+      "01  东京的天空"
+    ],
+    "types": {
+      "text": 0,
+      "smart": 3,
+      "vector_mask": 0,
+      "mask_record": 13
+    }
+  },
+  "preview": {
+    "size": [
+      1800,
+      1800
+    ],
+    "mode": "RGB",
+    "preview": {
+      "match": true,
+      "bounds": null,
+      "max_rgb_delta": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "allPixels": {
+    "file": "01 你的名字 · 立花泷.psd",
+    "step": 1,
+    "n": 9720000,
+    "pixels": 3240000,
+    "nonIdenticalChannels": 0,
+    "max": 0,
+    "mae": 0
+  },
+  "sha256": {
+    "01 你的名字 · 立花泷.psd": "344f5cfd5d234becf6653e3a63f61f294dcb95b31e2f5049e5c4b3695c8f3ae9",
+    "01 你的名字 · 立花泷.png": "a2b8d59ee65385fca3984227ef6f13c3dec41f9b446f83186d02f8f6d59c74e0"
+  }
+}

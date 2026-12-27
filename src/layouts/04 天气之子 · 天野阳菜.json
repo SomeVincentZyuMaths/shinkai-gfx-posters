@@ -1,0 +1,243 @@
+{
+  "width": 1800,
+  "title": "04 天气之子 · 天野阳菜",
+  "layers": [
+    {
+      "name": "天顶 · 云与鱼",
+      "group": "01  云海",
+      "opacity": 1,
+      "blendMode": "normal",
+      "left": 0,
+      "top": 0,
+      "hidden": false,
+      "smart": true,
+      "image": "00.png"
+    },
+    {
+      "name": "上空澄蓝",
+      "group": "01  云海",
+      "opacity": 0.74,
+      "blendMode": "normal",
+      "left": 0,
+      "top": 0,
+      "hidden": false,
+      "smart": false,
+      "image": "01.png",
+      "mask": "m01.png"
+    },
+    {
+      "name": "远水光影",
+      "group": "01  云海",
+      "opacity": 0.74,
+      "blendMode": "screen",
+      "left": 1,
+      "top": 1,
+      "hidden": false,
+      "smart": false,
+      "image": "02.png"
+    },
+    {
+      "name": "涟漪 1",
+      "group": "02  气流与水环",
+      "opacity": 0.59,
+      "blendMode": "screen",
+      "left": 0,
+      "top": 0,
+      "hidden": false,
+      "smart": false,
+      "image": "03.png"
+    },
+    {
+      "name": "涟漪 2",
+      "group": "02  气流与水环",
+      "opacity": 0.59,
+      "blendMode": "screen",
+      "left": 0,
+      "top": 0,
+      "hidden": false,
+      "smart": false,
+      "image": "04.png"
+    },
+    {
+      "name": "涟漪 3",
+      "group": "02  气流与水环",
+      "opacity": 0.59,
+      "blendMode": "screen",
+      "left": 0,
+      "top": 0,
+      "hidden": false,
+      "smart": false,
+      "image": "05.png"
+    },
+    {
+      "name": "近景 · 悬浮雨滴",
+      "group": "02  气流与水环",
+      "opacity": 0.85,
+      "blendMode": "normal",
+      "left": 25,
+      "top": 0,
+      "hidden": false,
+      "smart": false,
+      "image": "06.png"
+    },
+    {
+      "name": "原画备份",
+      "group": "03  人物",
+      "opacity": 1,
+      "blendMode": "normal",
+      "left": 0,
+      "top": 0,
+      "hidden": true,
+      "smart": true,
+      "image": "07.png"
+    },
+    {
+      "name": "轮廓 · 透射光",
+      "group": "03  人物",
+      "opacity": 0.95,
+      "blendMode": "screen",
+      "left": 0,
+      "top": 0,
+      "hidden": false,
+      "smart": false,
+      "image": "08.png",
+      "mask": "m08.png"
+    },
+    {
+      "name": "阳菜 · 风中回望",
+      "group": "03  人物",
+      "opacity": 1,
+      "blendMode": "normal",
+      "left": 0,
+      "top": 0,
+      "hidden": false,
+      "smart": true,
+      "image": "09.png",
+      "mask": "m09.png"
+    },
+    {
+      "name": "云层 · 身前",
+      "group": "03  人物",
+      "opacity": 1,
+      "blendMode": "normal",
+      "left": 0,
+      "top": 0,
+      "hidden": false,
+      "smart": false,
+      "image": "10.png",
+      "mask": "m10.png"
+    },
+    {
+      "name": "蓝色水幕",
+      "group": "03  人物",
+      "opacity": 0.78,
+      "blendMode": "multiply",
+      "left": 0,
+      "top": 0,
+      "hidden": false,
+      "smart": false,
+      "image": "11.png",
+      "mask": "m11.png"
+    },
+    {
+      "name": "晨光 · 掠过肩头",
+      "group": "03  人物",
+      "opacity": 0.53,
+      "blendMode": "screen",
+      "left": 0,
+      "top": 0,
+      "hidden": false,
+      "smart": false,
+      "image": "12.png"
+    },
+    {
+      "name": "蓝光 · 发丝",
+      "group": "03  人物",
+      "opacity": 0.39,
+      "blendMode": "screen",
+      "left": 0,
+      "top": 0,
+      "hidden": false,
+      "smart": false,
+      "image": "13.png"
+    },
+    {
+      "name": "Hina · 光晕",
+      "group": "04  字与倒影",
+      "opacity": 0.83,
+      "blendMode": "multiply",
+      "left": 182,
+      "top": 1100,
+      "hidden": false,
+      "smart": false,
+      "image": "14.png"
+    },
+    {
+      "name": "Hina",
+      "group": "04  字与倒影",
+      "opacity": 1,
+      "blendMode": "normal",
+      "left": 203,
+      "top": 1120,
+      "hidden": false,
+      "smart": false,
+      "image": "15.png"
+    },
+    {
+      "name": "天野陽菜 · 光晕",
+      "group": "04  字与倒影",
+      "opacity": 0.54,
+      "blendMode": "multiply",
+      "left": 477,
+      "top": 1491,
+      "hidden": false,
+      "smart": false,
+      "image": "16.png"
+    },
+    {
+      "name": "天野陽菜",
+      "group": "04  字与倒影",
+      "opacity": 1,
+      "blendMode": "normal",
+      "left": 495,
+      "top": 1509,
+      "hidden": false,
+      "smart": false,
+      "image": "17.png"
+    },
+    {
+      "name": "近景 · 悬浮雨滴",
+      "group": "05  水珠",
+      "opacity": 0.85,
+      "blendMode": "normal",
+      "left": 9,
+      "top": 0,
+      "hidden": false,
+      "smart": false,
+      "image": "18.png"
+    },
+    {
+      "name": "水花",
+      "group": "05  水珠",
+      "opacity": 0.63,
+      "blendMode": "screen",
+      "left": 0,
+      "top": 0,
+      "hidden": false,
+      "smart": false,
+      "image": "19.png",
+      "mask": "m19.png"
+    },
+    {
+      "name": "细颗粒 · 中性灰",
+      "group": "06  纸面与颗粒",
+      "opacity": 0.28,
+      "blendMode": "overlay",
+      "left": 0,
+      "top": 0,
+      "hidden": false,
+      "smart": false,
+      "image": "20.png"
+    }
+  ]
+}
