@@ -1,0 +1,15 @@
+# Only the three original, synthesized soundscapes belong to the public site.
+*.mp3
+*.aac
+*.flac
+*.ogg
+*.opus
+*.m4a
+*.wav
+*.lrc
+*.srt
+*.vtt
+!/site/air/dusk.mp3
+!/site/air/rain.mp3
+!/site/air/tide.mp3
+!/site/art/*/*.webp

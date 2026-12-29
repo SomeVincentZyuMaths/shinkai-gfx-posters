@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#090f22">
+  <meta name="description" content="三部电影，九幅会呼吸的海报。一场从黄昏、晴雨到星夜的视听漫游。">
+  <title>光と風の記憶 — 光与风的记忆</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div id="atmosphere" aria-hidden="true">
+    <div class="nebula"></div><canvas id="stars"></canvas>
+    <i class="meteor m1"></i><i class="meteor m2"></i><i class="meteor m3"></i>
+  </div>
+  <header>
+    <div class="brand">
+      <span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div><h1 lang="ja">光と風の記憶</h1><p>Light &amp; Wind</p></div>
+    </div>
+    <div class="tools">
+      <button id="motion" data-icon="wind" aria-pressed="true" aria-label="暂停动效"></button>
+      <button id="expand" data-icon="expand" aria-label="全屏"></button>
+      <button id="info" data-icon="info" aria-label="作品信息"></button>
+    </div>
+  </header>
+  <main>
+    <div class="stage">
+      <div id="wall" role="group" aria-label="三部电影的九张动态海报，点击放大"></div>
+      <div class="focus-ui">
+        <button data-icon="back" id="closeView" aria-label="返回九宫格"></button>
+        <button data-icon="left" id="prevView" aria-label="上一张海报"></button>
+        <button data-icon="right" id="nextView" aria-label="下一张海报"></button>
+        <span id="position" aria-live="polite"></span>
+      </div>
+    </div>
+    <div id="verse" hidden><div id="original" lang="ja"></div><div id="romaji"></div><div id="translation"></div></div>
+  </main>
+  <footer class="player" aria-label="音乐播放器">
+    <button class="now" id="library" aria-label="选择曲目">
+      <span class="cover" aria-hidden="true"></span>
+      <span class="meta"><strong><span id="track">黄昏之时</span><i class="eq"><b></b><b></b><b></b><b></b></i></strong><span id="artist">你的名字。 · 原创环境声</span></span>
+    </button>
+    <div class="controls">
+      <div class="transport">
+        <button data-icon="loop" id="mode" aria-label="列表循环，点击切换播放模式"></button>
+        <button data-icon="prev" id="prev" aria-label="上一首"></button>
+        <button data-icon="play" id="play" aria-label="播放"></button>
+        <button data-icon="next" id="next" aria-label="下一首"></button>
+        <button data-icon="queue" id="list" aria-label="播放列表"></button>
+      </div>
+      <div class="scrub">
+        <span id="clock">0:00</span>
+        <input aria-label="播放进度" id="seek" type="range" min="0" max="96" value="0" step="0.05">
+        <span id="length">1:36</span>
+      </div>
+    </div>
+    <div class="aux">
+      <div class="volume">
+        <button data-icon="volume" id="mute" aria-label="静音"></button>
+        <input aria-label="音量" id="gain" type="range" min="0" max="1" value=".68" step=".01">
+      </div>
+      <button id="lyrics" aria-label="歌词设置">词</button>
+      <button id="import" class="pill" data-icon="folder" aria-label="导入本地音乐"><span>本地音乐</span></button>
+    </div>
+  </footer>
+  <dialog id="panel" aria-labelledby="heading">
+    <div class="heading"><h2 id="heading"></h2><button id="dismiss" aria-label="关闭" data-icon="close"></button></div>
+    <section id="songs" hidden>
+      <div id="tracks"></div>
+      <button class="secondary" id="openImport" data-icon="folder">选择本地文件</button>
+      <button class="secondary" id="defaults" hidden>切回原创环境声</button>
+    </section>
+    <section id="files" hidden>
+      <p>选择音乐和同名歌词，也可以把它们一起拖到页面上。文件只在当前浏览器中播放，不会上传。</p>
+      <div class="dropbox">
+        <button class="primary" id="selectFiles" data-icon="music">选择音乐和歌词</button>
+        <button class="secondary" id="selectFolder" data-icon="folder">选择文件夹</button>
+      </div>
+      <p class="muted">支持 MP3、M4A、WAV、OGG 和 FLAC。歌词可用 SRT、LRC，也支持同名的 .zh.lrc 和 .romaji.lrc。</p>
+      <p class="muted">识别到电影曲目时会自动配对。其他音乐可以在播放列表里指定电影。刷新后需重新选择。</p>
+    </section>
+    <section id="captions" hidden>
+      <div id="lyricModes"></div>
+      <label class="offset">歌词偏移 <input id="offset" type="range" min="-5" max="5" step=".1" value="0" aria-label="歌词偏移秒数"><output id="delay">0.0 s</output></label>
+      <p class="muted" id="lyricHint"></p>
+      <button class="secondary" id="openLyrics" data-icon="folder">选择音乐或歌词</button>
+    </section>
+    <section id="about" hidden>
+      <p>黄昏的彗星、雨后天台的风、映在水里的门。每一行的两幅肖像之间，藏着一个共同的瞬间。</p>
+      <p>点海报放大，在画面上滑动或用方向键切换。空格播放，Esc 返回。用风的图标可以让画面静止。</p>
+      <p class="muted">《你的名字。》《天气之子》《铃芽户缔》非官方分层海报习作。人物与电影画面归各原作者和权利人所有。默认环境声为独立合成作品。可从设备导入音乐和歌词。</p>
+      <a href="https://github.com/SomeVincentZyuMaths/shinkai-gfx-posters" rel="noreferrer" target="_blank">制作记录与源代码 ↗</a>
+    </section>
+  </dialog>
+  <input id="fileInput" hidden type="file" multiple accept="audio/*,.lrc,.srt,.mp3,.wav,.flac,.m4a,.ogg,.opus">
+  <input id="folderInput" hidden type="file" multiple webkitdirectory>
+  <div id="notice" role="status" hidden></div>
+  <div id="drop" hidden>松开以在本机播放音乐和歌词</div>
+  <noscript>请启用 JavaScript 以查看分层海报与播放音乐。</noscript>
+</body>
+</html>
