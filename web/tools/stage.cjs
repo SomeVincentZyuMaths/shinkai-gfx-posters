@@ -12,7 +12,8 @@ const sounds={
   rain:'5faf10cb53c12babfe172b718dc7aa1f92fcce5068f659e0a6b9ce86fbb76fab',
   tide:'31cbe2543d8b31fa88ab398e8c48e5b67522fe09beae81433d603f6df311b06b'
 };
-const entries=['index.html','style.css','app.js','gallery.js','icons.js','lyrics.js','art/planes.js'];
+const entries=['index.html','style.css','app.js','gallery.js','tilt.js','icons.js','lyrics.js',
+  'favicon.png','touch-icon.png','art/planes.js'];
 const raw=fs.readFileSync(path.join(source,'art/planes.js'),'utf8');
 const planes=JSON.parse(raw.trim().replace(/^export const planes = /,'').replace(/;$/,''));
 assert.equal(planes.length,9);

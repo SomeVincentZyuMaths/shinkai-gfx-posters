@@ -1,5 +1,11 @@
 // Small UI glyphs in a common 24-unit grid.
 const symbols = {
+  tilt({ctx,line,arc,dot}){
+    ctx.save();ctx.translate(12,12);ctx.rotate(.27);
+    line(-4,-8.5,4,-8.5,5,-7.5,5,7.5,4,8.5,-4,8.5,-5,7.5,-5,-7.5,-4,-8.5);dot(0,5.6,.95);
+    ctx.restore();
+    arc(12,12,10.3,.95,1.26);arc(12,12,10.3,-.05,.26);
+  },
   wind({arc,line}){
     line(3,8,12,8);arc(12,5.5,2.5,.5,-.96,true);
     line(2,12,19,12);arc(19,9.5,2.5,.5,-.91,true);

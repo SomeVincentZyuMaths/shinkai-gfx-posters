@@ -1,8 +1,8 @@
 import {planes} from './art/planes.js';
+import {createTilt} from './tilt.js';
 const $=id=>document.getElementById(id);
 const movies=['你的名字。','天气之子','铃芽户缔'];
 const names=['立花泷','黄昏之时','宫水三叶','天野阳菜','云间放晴','森岛帆高','岩户铃芽','常世之门','宗像草太'];
-const angles=[1,-1,-1,1,1,-1,1,-1,-1];
 const id=n=>String(n+1).padStart(2,'0');
 const file=(n,p,large=false)=>'./art/'+id(n)+'/'+p+(large?'@2x':'')+'.webp';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
@@ -10,9 +10,23 @@ const wall=$('wall');
 const body=document.body;
 const tiles=[];
 const pi=Math.PI, sin=Math.sin;
-let quiet=reduce.matches, view=-1, scene=0, activeClock=0, prevTime=0, coverId=-1;
+let quiet=reduce.matches, view=-1, activeClock=0, prevTime=null, coverId=-1;
+let tilt, timer=0, strength=quiet?0:1;
 let chooseMovie=()=>{}, swiped=false;
 const stars=$('stars');
+
+// Exact two-stage damping for a fixed sample. A display's refresh rate only
+// determines how often we see the curve, not the speed of the response.
+function axis(){
+  let mid=0, value=0;
+  return (target,dt,rate=15)=>{
+    const k=dt*rate, decay=Math.exp(-k);
+    value=target+(value-target+k*(mid-target))*decay;
+    mid=target+(mid-target)*decay;
+    return value;
+  };
+}
+const leanX=axis(),leanY=axis();
 function starField(){
   const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio,2);
   stars.width=w*d;stars.height=h*d;
@@ -41,14 +55,12 @@ function image(n,p){
   return el;
 }
 export function showScene(i){
-  scene=i;
   tiles.forEach((o,k)=>o.button.classList.toggle('current',Math.floor(k/3)===i));
   if(coverId!==i){
     coverId=i;
     const n=i*3+1;
     document.querySelector('.cover').replaceChildren(...planes[n].map(p=>image(n,p)));
-    const palettes=[['#202953','#0e1c3f','#0b132e'],['#11263f','#123450','#091727'],['#231a44','#1d2149','#0b172c']];
-    $('atmosphere').style.background='linear-gradient(165deg,'+palettes[i].join(',')+')';
+    $('atmosphere').dataset.scene=i;
   }
 }
 function mount(n){
@@ -58,7 +70,7 @@ function mount(n){
   button.type='button';
   const art=document.createElement('div');
   art.className='art';
-  const o={button,art,n,layers:{},x:0,y:0,dx:0,dy:0,hi:false};
+  const o={button,n,layers:{},x:axis(),y:axis(),zoom:axis(),dx:0,dy:0,hover:false,hi:false};
   const loads=[];
   for(const p of planes[n]){
     let group=art;
@@ -71,14 +83,12 @@ function mount(n){
       group=o.layers.gate;
     }
     const el=image(n,p);
-    if(p==='actor'&&n===7)el.style.transformOrigin='58% 59%';
-    if(p==='reflection')el.style.transformOrigin='50% 84%';
     if(p==='title')el.style.transformOrigin=['28% 80%','50% 25%','23% 76%','28% 80%','50% 13%','25% 80%','78% 80%','50% 18%','24% 83%'][n];
     group.append(el);o.layers[p]=el;
     if(p==='reflection'){
       const canvas=document.createElement('canvas');
       canvas.className='wave';canvas.setAttribute('aria-hidden','true');
-      group.append(canvas);o.water=canvas.getContext('2d');o.paint=-1;
+      group.append(canvas);o.water=canvas.getContext('2d');
     }
     loads.push(el.decode());
   }
@@ -86,13 +96,14 @@ function mount(n){
   button.append(art,glass);wall.append(button);
   Promise.allSettled(loads).then(()=>button.classList.add('ready'));
   button.onclick=()=>{if(swiped){swiped=false;return}if(view===n)changeView(-1);else changeView(n)};
-  button.onpointermove=e=>{
+  button.onpointerenter=button.onpointermove=e=>{
     if(quiet || e.pointerType==='touch')return;
+    o.hover=true;
     const rect=button.getBoundingClientRect();
     o.dx=(e.clientX-rect.left)/rect.width*2-1;
     o.dy=(e.clientY-rect.top)/rect.height*2-1;
   };
-  button.onpointerleave=()=>{o.dx=0;o.dy=0};
+  button.onpointercancel=button.onpointerleave=()=>{o.dx=o.dy=0;o.hover=false};
   tiles.push(o);
 }
 async function resolution(o,hd){
@@ -109,7 +120,7 @@ export function changeView(n){
   view=n;
   body.classList.toggle('solo',view>=0);
   tiles.forEach((o,i)=>{
-    o.dx=0;o.dy=0;
+    o.dx=o.dy=0;o.hover=false;
     o.button.inert=n>=0&&i!==n;
     o.button.setAttribute('aria-label',(i===n?'收起 ':'放大 ')+movies[Math.floor(i/3)]+' · '+names[i]);
     resolution(o,i===n);
@@ -119,7 +130,7 @@ export function changeView(n){
     chooseMovie(Math.floor(n/3));
     tiles[n].button.focus({preventScroll:true});
   }else if(old>=0)tiles[old].button.focus({preventScroll:true});
-  frame(activeClock);
+  frame(0);
 }
 export function inView(){return view>=0}
 export function stepView(s){if(view>=0)changeView((view+s+9)%9)}
@@ -143,91 +154,111 @@ wall.addEventListener('touchend',e=>{
 },{passive:true});
 function place(el,x,y,z,alpha=1){
   if(!el)return;
-  el.style.transform='translate3d('+x.toFixed(4)+'%,'+y.toFixed(4)+'%,0) scale('+z.toFixed(5)+')';
-  if(alpha<1 || el.style.opacity)el.style.opacity=alpha.toFixed(3);
+  const k=strength;
+  el.style.transform='translate3d('+(k*x).toFixed(5)+'%,'+(k*y).toFixed(5)+'%,0) scale('+(1+k*(z-1)).toFixed(6)+')';
+  if(alpha<1 || el.style.opacity)el.style.opacity=(1+k*(alpha-1)).toFixed(3);
 }
-// Sample just the lowest 18% of the transparent water layer. The top row stays
-// locked to the threshold; displacement grows toward the foreground.
+
+// Only displace the water below the threshold. Reuse the softened reflection in
+// the artwork and leave the first few rows fixed at the foot of the door.
 function water(o,t){
   const src=o.layers.reflection;
   if(!src.complete||!src.naturalWidth)return;
-  if(t-o.paint<.049&&o.paint>=0)return;
-  o.paint=t;
-  const c=o.water,w=o.hi?1200:440,h=Math.round(w*.18),sw=src.naturalWidth;
+  const c=o.water,w=o.hi?1200:400,h=Math.round(w*.18),sw=src.naturalWidth;
   if(c.canvas.width!==w){c.canvas.width=w;c.canvas.height=h}
   c.clearRect(0,0,w,h);
   const dh=sw*.18/h;
   for(let j=0;j<h;j+=2){
-    const f=j/h, k=f*(2-f);
-    const dx=w*.006*k*(sin(29*f+t*1.5)+.52*sin(52*f-1.17*t));
-    const dy=dh*k*sin(24*f-t*1.1)*.86;
+    const f=j/h, u=Math.max(0,(f-.16)/.84), k=strength*u*u*(3-2*u);
+    const dx=w*.006*k*(sin(25*f+t*1.26)+.42*sin(47*f-.92*t));
+    const dy=dh*.7*k*sin(24*f-t);
     c.drawImage(src,0,sw*.82+dh*j+dy,sw,dh*2,dx,j,w,2);
   }
-  c.canvas.style.opacity=String(.942+.055*sin(t*.85));
+  c.canvas.style.opacity=String(1-strength*(.05+.045*sin(t*.8)));
   src.style.visibility='hidden';
 }
-function frame(time){
-  const live=body.classList.contains('playing');
+
+const clamp=v=>Math.min(1,Math.max(-1,v));
+function frame(dt){
+  if(!strength)return;
+  const t=activeClock;
+  const tx=leanX(tilt.x,dt,17), ty=leanY(tilt.y,dt,17);
+  const sx=strength*(.68*sin(t*.19)-1.55*tx);
+  const sy=strength*(.55*sin(t*.23+.8)-1.35*ty);
+  stars.style.transform='translate3d('+sx.toFixed(5)+'%,'+sy.toFixed(5)+'%,0) scale('+(1+.052*strength)+')';
+
   for(const o of tiles){
     const n=o.n;
+    const x=clamp(tx+o.x(o.dx,dt)), y=clamp(ty+o.y(o.dy,dt));
+    const hover=o.zoom(view<0&&o.hover?1:0,dt,7);
     if(view>=0&&n!==view)continue;
     const l=o.layers;
-    if(quiet){
-      for(const el of Object.values(l)){el.style.transform='';el.style.opacity='';el.style.visibility=''}
-      if(o.water)o.paint=-1;
-      continue;
-    }
-    o.x+=(o.dx-o.x)*.09;o.y+=(o.dy-o.y)*.09;
-    const x=o.x,y=o.y,dir=angles[n];
-    const t=time+n*3.63;
-    const wave=sin(t*.41),wind=sin(t*.29),breath=sin(t*(.6+n*.012)),slow=sin(t*.19);
-    const focus=(live&&Math.floor(n/3)===scene)||view===n;
-    const level=focus?1:.76;
-    const sw=.26*dir*wind;
-    place(l.sky,sw-.64*x,.3*slow-.55*y,1.028+.008*slow,.985+.015*slow);
-    place(l.town,.22*wind-.42*x,.21*slow-.24*y,1.017+.005*wave);
-    place(l.comet,-.56*wind-.4*x,.39*wind-.33*y,1+.009*slow,.93+.069*sin(.93*t));
-    place(l.cord,sw+.23*x,.35*wave+.27*y,1.021);
-    place(l.gate,.28*slow+.38*x,.16*wind+.22*y,1.012+.007*wave);
+
+    // One slow camera move per film. Neighbours follow the same arc with
+    // a small lag. The input shifts the viewpoint, never the image geometry.
+    const phase=Math.floor(n/3)*1.94+(n%3-1)*.42;
+    const pan=.79*sin(.32*t+phase)+.21*sin(.17*t+1.7*phase);
+    const lift=.76*sin(.26*t+phase+.8)+.24*sin(.16*t-phase);
+    const push=.5+.5*sin(.34*t+phase-.94);
+    const wind=.68*sin(.43*t+phase)+.32*sin(.23*t+phase+.92);
+    const gust=sin(.41*t+phase+.89);
+    const zoom=.014*hover;
+    const farX=-.74*pan-1.56*x, farY=-.49*lift-1.16*y;
+    const nearX=.43*pan+.78*x, nearY=.27*lift+.61*y;
+
+    // Scale margins cover the maximum travel even at full tilt.
+    place(l.sky,farX,farY,1.053+.017*push+zoom);
+    place(l.town,.42*farX,.4*farY,1.026+.02*push+zoom);
+    place(l.comet,.78*farX-.64*wind,.72*farY+.42*wind,1.057+.017*push+zoom,.92+.077*gust);
+    place(l.cord,.43*wind+.24*x,.63*gust+.3*y,1.027+.017*push+zoom);
     if(n===7){
-      // The hand stays on the knob. The water inherits all movement of the doorway.
-      place(l.actor,0,0,1+.004*breath);
+      // One rigid transform keeps the hand, knob, sill and water aligned.
+      place(l.gate,nearX,nearY,1.024+.026*push+zoom);
       water(o,t);
     }else if(n===1||n===4){
-      place(l.actor,.11*wind+.19*x,.09*breath+.18*y,1.008+.003*breath);
+      place(l.actor,.56*nearX,.46*nearY,1.019+.021*push+zoom);
     }else{
-      place(l.actor,.19*wind*dir+.44*x,.22*breath*level+.34*y,1.022+.0058*level*breath);
+      place(l.actor,nearX,nearY,1.03+.024*push+zoom);
     }
-    place(l.title,-.3*wave*dir-.52*x,.5*sin(.46*t+.9)-.48*y,1+.009*sin(.49*t+.3));
-    place(l.flowers,.34*wave+.62*x,-.39*wind+.36*y,1.033+.008*wind);
-    place(l.thread,.47*wave+.55*x,.63*wind+.48*y,1.046+.005*wave);
-    place(l.breeze,dir*wind*1.63+.62*x,.95*wave+.45*y,1.043+.013*slow);
-    place(l.leaves,dir*wave*1.46+1.25*x,1.28*sin(.35*t)+y,1.067+.009*wind);
-    place(l.glints,.36*wave+.65*x,.46*sin(.52*t)+.48*y,1.024,.83+.154*sin(.92*t));
+    place(l.title,.14*pan+.32*x,.18*lift+.24*y,1+.005*push+zoom*.36);
+    place(l.flowers,.86*wind+1.04*x,.62*gust+.74*y,1.046+.025*push+zoom);
+    place(l.thread,.92*wind+1.12*x,.72*gust+.8*y,1.05+.025*push+zoom);
+    place(l.breeze,1.76*wind+1.36*x,.96*gust+.91*y,1.071+.018*push+zoom);
+    place(l.leaves,2.16*wind+2.01*x,1.54*gust+1.48*y,1.092+.025*push+zoom);
+    place(l.glints,.67*wind+.94*x,.54*gust+.72*y,1.041+.021*push+zoom,.83+.15*sin(.81*t+phase));
   }
 }
+
 function raf(now){
-  if(quiet || document.hidden){prevTime=0;return}
-  if(!prevTime||now-prevTime>=31){
-    activeClock+=prevTime?Math.min(90,now-prevTime)*.001:0;
-    frame(activeClock);prevTime=now;
-  }
+  const dt=prevTime===null?0:Math.min(.05,Math.max(0,(now-prevTime)/1000));
+  prevTime=now;
+  activeClock+=dt;
+  // If the page opened with reduced motion, ease in from the original print.
+  const u=Math.min(1,activeClock/1.3);
+  if(strength<1)strength=u*u*(3-2*u);
+  frame(dt);
   timer=requestAnimationFrame(raf);
 }
-let timer=0;
+function syncPlayback(){
+  cancelAnimationFrame(timer);
+  prevTime=null;
+  const running=!quiet&&!document.hidden;
+  tilt.setRunning(running);
+  if(running)timer=requestAnimationFrame(raf);
+  else for(const o of tiles){o.dx=o.dy=0;o.hover=false}
+}
 function setMotion(on){
   quiet=!on;
   body.classList.toggle('still',quiet);
   const m=$('motion');m.setAttribute('aria-pressed',String(on));
   m.title=on?'暂停动效':'开启动效';m.setAttribute('aria-label',m.title);
-  cancelAnimationFrame(timer);
-  prevTime=0;frame(activeClock);
-  if(on)timer=requestAnimationFrame(raf);
+  syncPlayback();
 }
 $('motion').onclick=()=>setMotion(quiet);
 reduce.addEventListener('change',e=>setMotion(!e.matches));
-document.addEventListener('visibilitychange',()=>setMotion(!quiet));
-export function initGallery(onScene){
+document.addEventListener('visibilitychange',syncPlayback);
+export function initGallery(onScene,notice){
   chooseMovie=onScene;
+  tilt=createTilt($('tilt'),notice);
   planes.forEach((_,i)=>mount(i));showScene(0);setMotion(!quiet);
 }

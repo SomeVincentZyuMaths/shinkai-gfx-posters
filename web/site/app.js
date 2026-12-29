@@ -16,7 +16,7 @@ const subtitle=/\.(lrc|srt)$/i;
 const modes=['loop','one','stop'], modeNames=['列表循环','单曲循环','顺序播放'];
 const lyricLabels=['关闭歌词','日文与中文','日文','中文','日文、罗马音与中文'];
 let current=0, player, tail=null, attenuation=1, fadeFrame=0, mode=0, language=1;
-let seeking=false, cue=null, toastTimer, lastFrame=-1, userSelected=false;
+let seeking=false, cue=null, toastTimer, progressTimer, userSelected=false;
 const volume=()=>Number($('gain').value);
 let muted=false;
 function notice(msg){
@@ -29,6 +29,11 @@ function time(s){return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2
 function showPlaying(value){
   document.body.classList.toggle('playing',value);
   icon($('play'),value?'pause':'play',value?'暂停':'播放');
+  scheduleProgress();
+}
+function scheduleProgress(){
+  clearInterval(progressTimer);
+  if(!document.hidden && document.body.classList.contains('playing'))progressTimer=setInterval(sync,90);
 }
 function adjust(){
   const value=muted?0:volume();
@@ -134,10 +139,6 @@ function select(index,play=true){
   });
   updateInfo();
   if(play)resume();else showPlaying(false);
-}
-function tick(now){
-  if(!player.paused && now-lastFrame>80){sync();lastFrame=now}
-  requestAnimationFrame(tick);
 }
 function chooseFilm(i){
   userSelected=true;
@@ -329,4 +330,5 @@ document.addEventListener('keydown',e=>{
   if(/^[1-9]$/.test(e.key))changeView(Number(e.key)-1);
 });
 window.addEventListener('resize',captionLayout);
-initGallery(chooseFilm);select(0,false);loopback();requestAnimationFrame(tick);
+document.addEventListener('visibilitychange',scheduleProgress);
+initGallery(chooseFilm,notice);select(0,false);loopback();

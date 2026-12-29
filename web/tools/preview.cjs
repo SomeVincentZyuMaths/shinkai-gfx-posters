@@ -16,7 +16,7 @@ if(!plain)for(const dir of ['music','lyric']){
 const port=Number(process.env.PORT||4717);
 const host='127.0.0.1:'+port;
 const types={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',
-  webp:'image/webp',mp3:'audio/mpeg',ogg:'audio/ogg',flac:'audio/flac',wav:'audio/wav',m4a:'audio/mp4',lrc:'text/plain; charset=utf-8',srt:'text/plain; charset=utf-8'};
+  png:'image/png',webp:'image/webp',mp3:'audio/mpeg',ogg:'audio/ogg',flac:'audio/flac',wav:'audio/wav',m4a:'audio/mp4',lrc:'text/plain; charset=utf-8',srt:'text/plain; charset=utf-8'};
 const server=http.createServer((req,res)=>{
   const error=code=>{res.writeHead(code);res.end()};
   if(!['HEAD','GET'].includes(req.method)||req.headers.host!==host)return error(403);
