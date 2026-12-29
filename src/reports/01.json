@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "file": "01 你的名字 · 立花泷.psd",
+    "width": 2160,
+    "height": 2160,
+    "depth": 8,
+    "color_mode": 3,
+    "groups": 7,
+    "layers": 37,
+    "warnings": [],
+    "group_names": [
+      "07  乳剂",
+      "06  组纽 · 时间的结",
+      "05  题字 · Taki",
+      "04  片割时 · 逆光",
+      "03  立花瀧 · 回首",
+      "02  记忆 · 彗星",
+      "01  日落 · 云海"
+    ],
+    "types": {
+      "text": 0,
+      "smart": 4,
+      "vector_mask": 0,
+      "mask_record": 3
+    }
+  },
+  "preview": {
+    "size": [
+      2160,
+      2160
+    ],
+    "mode": "RGB",
+    "preview": {
+      "match": true,
+      "bounds": null,
+      "max_rgb_delta": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "allPixels": {
+    "file": "01 你的名字 · 立花泷.psd",
+    "step": 1,
+    "n": 13996800,
+    "pixels": 4665600,
+    "nonIdenticalChannels": 0,
+    "max": 0,
+    "mae": 0
+  },
+  "sha256": {
+    "01 你的名字 · 立花泷.psd": "5a520b0d4859e0a6a747e9ff7e490d62f3c62ea6052ab1203343a00335c3102f",
+    "01 你的名字 · 立花泷.png": "7c731b4fa835e8506ee8a27499e5eaf7b68d81a3216f569f4c5a66b16460af02"
+  }
+}

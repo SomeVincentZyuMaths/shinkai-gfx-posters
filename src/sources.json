@@ -1,0 +1,309 @@
+{
+  "work": "君の名は。 / 天気の子 / すずめの戸締まり",
+  "rights": "电影画面、角色和字体的相关权利归各原作者与权利人所有。来源与哈希仅用于核对素材版本。",
+  "collections": {
+    "y": "https://animationscreencaps.com/your-name-2016/",
+    "r": "https://animationscreencaps.com/weathering-with-you-2019/page/17/",
+    "z2,z16,z17": "https://londonfilmpremieres.com/wallpapers/suzume/",
+    "z23,z28": "https://www.wildbunch-germany.de/movie/suzume",
+    "k7": "https://www.kiminona.com/",
+    "s0,s3": "https://suzume-tojimari-movie.jp/"
+  },
+  "posters": {
+    "01": [
+      "y9421.jpg",
+      "y9410.jpg",
+      "k7.png",
+      "pinyon.ttf",
+      "ship.ttf"
+    ],
+    "02": [
+      "y9474.jpg",
+      "k7.png",
+      "ship.ttf"
+    ],
+    "03": [
+      "y9419.jpg",
+      "y9410.jpg",
+      "k7.png",
+      "pinyon.ttf",
+      "ship.ttf"
+    ],
+    "04": [
+      "r3045.jpg",
+      "r2965.jpg",
+      "r3030.jpg",
+      "r2999.jpg",
+      "r3007.jpg",
+      "r3008.jpg",
+      "r3009.jpg",
+      "pinyon.ttf",
+      "ship.ttf"
+    ],
+    "05": [
+      "r3039.jpg",
+      "r3105.jpg",
+      "r3030.jpg",
+      "r2999.jpg",
+      "r3007.jpg",
+      "r3008.jpg",
+      "r3009.jpg",
+      "ship.ttf"
+    ],
+    "06": [
+      "r2965.jpg",
+      "r2999.jpg",
+      "r3007.jpg",
+      "r3008.jpg",
+      "r3009.jpg",
+      "r3030.jpg",
+      "pinyon.ttf",
+      "ship.ttf"
+    ],
+    "07": [
+      "z16.jpg",
+      "s0.jpg",
+      "z28.png",
+      "pinyon.ttf",
+      "ship.ttf"
+    ],
+    "08": [
+      "s0.jpg",
+      "s3.jpg",
+      "z2.jpg",
+      "z28.png",
+      "ship.ttf"
+    ],
+    "09": [
+      "z17.jpg",
+      "z23.png",
+      "z16.jpg",
+      "s0.jpg",
+      "z28.png",
+      "pinyon.ttf",
+      "ship.ttf"
+    ]
+  },
+  "inputs": {
+    "r2965.jpg": {
+      "use": "东京天际线与护栏",
+      "url": "https://i0.wp.com/imgs.screencaps.us/201/9-weathering-with-you/full/weathering-with-you-animationscreencaps.com-2965.jpg?ssl=1",
+      "sha256": "fb0877e7ef66ca673819bdc3a6d89378b382e54e2e59da214bacedb09b56340f",
+      "size": [
+        1920,
+        1072
+      ],
+      "format": "JPEG"
+    },
+    "r2999.jpg": {
+      "use": "黄花、花茎、近处叶丛和雨滴",
+      "url": "https://i0.wp.com/imgs.screencaps.us/201/9-weathering-with-you/full/weathering-with-you-animationscreencaps.com-2999.jpg?ssl=1",
+      "sha256": "3e40225187045309a015f82c6742004193a4c8d9904622503dc2fa861bb61c41",
+      "size": [
+        1920,
+        1072
+      ],
+      "format": "JPEG"
+    },
+    "r3007.jpg": {
+      "use": "帆高的原画与叶片",
+      "url": "https://i0.wp.com/imgs.screencaps.us/201/9-weathering-with-you/full/weathering-with-you-animationscreencaps.com-3007.jpg?ssl=1",
+      "sha256": "2e22af4eed05d5455402604bf1ab9e41995336cabd4c835aa27bd08cd0716834",
+      "size": [
+        1920,
+        1072
+      ],
+      "format": "JPEG"
+    },
+    "r3008.jpg": {
+      "use": "不同景深的迎风叶片",
+      "url": "https://i0.wp.com/imgs.screencaps.us/201/9-weathering-with-you/full/weathering-with-you-animationscreencaps.com-3008.jpg?ssl=1",
+      "sha256": "739f6120caef2fc48c241d39ae929e12670fcf1cc19e804e24918a53d7bd6652",
+      "size": [
+        1920,
+        1072
+      ],
+      "format": "JPEG"
+    },
+    "r3009.jpg": {
+      "use": "叶片与金色花瓣",
+      "url": "https://i0.wp.com/imgs.screencaps.us/201/9-weathering-with-you/full/weathering-with-you-animationscreencaps.com-3009.jpg?ssl=1",
+      "sha256": "263324401a39bd9e8e0228341c350e11311d968f77b7b3d5a8bc5aaed63d8335",
+      "size": [
+        1920,
+        1072
+      ],
+      "format": "JPEG"
+    },
+    "r3030.jpg": {
+      "use": "云隙与放晴光束",
+      "url": "https://i0.wp.com/imgs.screencaps.us/201/9-weathering-with-you/full/weathering-with-you-animationscreencaps.com-3030.jpg?ssl=1",
+      "sha256": "d053f9db2819c82d76fd0755fadf3fd813ac12d4342c436092d6b2f187d10ff5",
+      "size": [
+        1920,
+        1072
+      ],
+      "format": "JPEG"
+    },
+    "pinyon.ttf": {
+      "use": "英文人名 / Pinyon Script Regular",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/pinyonscript/PinyonScript-Regular.ttf",
+      "sha256": "4aab130a6ed27f8b8117738c84a5602edf9300cdcc0651a9a65bf96f451ac29a"
+    },
+    "ship.ttf": {
+      "use": "日文人名与片名 / Shippori Mincho SemiBold",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/shipporimincho/ShipporiMincho-SemiBold.ttf",
+      "sha256": "bc7925544894a91466449adb73c6d943f50c3e53eb1c74d0673fe2dbafcd4d2d"
+    },
+    "y9410.jpg": {
+      "use": "黄昏云海",
+      "url": "https://i0.wp.com/imgs.screencaps.us/201/6-yourname/full/yourname-animationscreencaps.com-9410.jpg?ssl=1",
+      "sha256": "1a3a3043128e2a0b9c9b56969bc610fb94b1c4639e949b1b3ef4d0d196f685d2",
+      "size": [
+        1920,
+        1090
+      ],
+      "format": "JPEG"
+    },
+    "y9419.jpg": {
+      "use": "三叶迎风回望",
+      "url": "https://i0.wp.com/imgs.screencaps.us/201/6-yourname/full/yourname-animationscreencaps.com-9419.jpg?ssl=1",
+      "sha256": "41b30a166d31e735d10095e0659323bda663e52eb9d64183d19f8a5e2b0de411",
+      "size": [
+        1920,
+        1090
+      ],
+      "format": "JPEG"
+    },
+    "y9421.jpg": {
+      "use": "泷回过头",
+      "url": "https://i0.wp.com/imgs.screencaps.us/201/6-yourname/full/yourname-animationscreencaps.com-9421.jpg?ssl=1",
+      "sha256": "47ec265ddebe4f02df42b429780de3533754497da0121d57b31efa94eba93925",
+      "size": [
+        1920,
+        1090
+      ],
+      "format": "JPEG"
+    },
+    "y9474.jpg": {
+      "use": "山顶相遇",
+      "url": "https://i0.wp.com/imgs.screencaps.us/201/6-yourname/full/yourname-animationscreencaps.com-9474.jpg?ssl=1",
+      "sha256": "dbc46c514a870496269794bcac1fae86744b44c3cdd662d738f974500b26ff35",
+      "size": [
+        1920,
+        1090
+      ],
+      "format": "JPEG"
+    },
+    "r3045.jpg": {
+      "use": "阳菜的回望与双手",
+      "url": "https://i0.wp.com/imgs.screencaps.us/201/9-weathering-with-you/full/weathering-with-you-animationscreencaps.com-3045.jpg?ssl=1",
+      "sha256": "3b78804ae53823d01e102d378e4ed1f7ca76c9c220e1a7558f014f0260fa5464",
+      "size": [
+        1920,
+        1072
+      ],
+      "format": "JPEG"
+    },
+    "r3039.jpg": {
+      "use": "放晴的云隙与日光",
+      "url": "https://i0.wp.com/imgs.screencaps.us/201/9-weathering-with-you/full/weathering-with-you-animationscreencaps.com-3039.jpg?ssl=1",
+      "sha256": "478adae69b692a4537e69aaf0fb37e555a6457c3f417505eaa2ec6c8ab6c5f29",
+      "size": [
+        1920,
+        1072
+      ],
+      "format": "JPEG"
+    },
+    "r3105.jpg": {
+      "use": "二人握手、栏杆与花丛",
+      "url": "https://i0.wp.com/imgs.screencaps.us/201/9-weathering-with-you/full/weathering-with-you-animationscreencaps.com-3105.jpg?ssl=1",
+      "sha256": "6f198c6585d9567bda8168ba82844e051027fc605bbac98ebd64dfbbca446956",
+      "size": [
+        1920,
+        1072
+      ],
+      "format": "JPEG"
+    },
+    "k7.png": {
+      "use": "夜空底色",
+      "url": "https://www.kiminona.com/images/top/intro_vsl.png",
+      "sha256": "75d76a283485c4ede124d2b091e82258b1ec0da334ebca98a2c09c9761137266",
+      "size": [
+        1900,
+        1350
+      ],
+      "format": "PNG"
+    },
+    "s0.jpg": {
+      "use": "门内黄昏、飘叶与花瓣",
+      "url": "https://suzume-tojimari-movie.jp/assets/images/ver3/top/v-pc.jpg",
+      "sha256": "fe0d600f3a0c535e5c179bf28a51e78687aeecbb6ac2f06ac4509525617377ec",
+      "size": [
+        2960,
+        2400
+      ],
+      "format": "JPEG"
+    },
+    "s3.jpg": {
+      "use": "门外的废墟与水面",
+      "url": "https://suzume-tojimari-movie.jp/assets/images/ver3/story/v-pc.jpg",
+      "sha256": "2c3477e0f74b17b2db3c2e04f982540ea055d371e6e24148cd100fe5348a6b3d",
+      "size": [
+        1000,
+        1190
+      ],
+      "format": "JPEG"
+    },
+    "z2.jpg": {
+      "use": "门框、门扇与铃芽",
+      "url": "https://image.tmdb.org/t/p/original/6Ua99DZgcDWPDepd3AEbuNtALBF.jpg",
+      "sha256": "cc83f4a9098ca53690e0f59db99f4b09a2a18d967faad695337703a8b268d81c",
+      "size": [
+        1920,
+        1080
+      ],
+      "format": "JPEG"
+    },
+    "z16.jpg": {
+      "use": "铃芽、海面散景",
+      "url": "https://image.tmdb.org/t/p/original/sCIZcbbARHpYcrfC1ikKrN7B5y8.jpg",
+      "sha256": "a3900e19fbecb2afd4a6969e998b13b62df4d972c170647e85fe04f3c6a2cc2e",
+      "size": [
+        1526,
+        858
+      ],
+      "format": "JPEG"
+    },
+    "z17.jpg": {
+      "use": "草太回首",
+      "url": "https://image.tmdb.org/t/p/original/zeIJS4midJjFQnQin6E8QPQpAW4.jpg",
+      "sha256": "61a8c22fa0bda26ba636f3b028a65b6b665fad687a1a47fd7b6964e24ad0c79e",
+      "size": [
+        1526,
+        858
+      ],
+      "format": "JPEG"
+    },
+    "z23.png": {
+      "use": "发行方同一镜头的肩部与衣领",
+      "url": "https://backend.wildbunch-germany.de/thumbnail/_/960/519/contain/best/c58d3cce95b74842bf83a0db4c76fb77.png",
+      "sha256": "244c65eb7668db3d364078df83fd8b0678387ef5a4af595398ed15a3baa7fb75",
+      "size": [
+        960,
+        401
+      ],
+      "format": "PNG"
+    },
+    "z28.png": {
+      "use": "星云和云层",
+      "url": "https://backend.wildbunch-germany.de/thumbnail/_/960/519/contain/best/234691927e5647f892848d2a13c3f9a5.png",
+      "sha256": "f25ff88261ed983ad985d0d253685b8502df2ae73328574d04dca8668543815d",
+      "size": [
+        960,
+        400
+      ],
+      "format": "PNG"
+    }
+  }
+}

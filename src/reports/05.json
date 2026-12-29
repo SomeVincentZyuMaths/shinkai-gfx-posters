@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "file": "05 天气之子 · 云间放晴.psd",
+    "width": 2160,
+    "height": 2160,
+    "depth": 8,
+    "color_mode": 3,
+    "groups": 7,
+    "layers": 27,
+    "warnings": [],
+    "group_names": [
+      "07  乳剂",
+      "06  西风 · 日光雨",
+      "05  题字 · 天気の子",
+      "04  风口 · 折光",
+      "03  约定 · 两人",
+      "02  天台 · 栏杆的倒影",
+      "01  映空 · 穿云"
+    ],
+    "types": {
+      "text": 0,
+      "smart": 4,
+      "vector_mask": 0,
+      "mask_record": 3
+    }
+  },
+  "preview": {
+    "size": [
+      2160,
+      2160
+    ],
+    "mode": "RGB",
+    "preview": {
+      "match": true,
+      "bounds": null,
+      "max_rgb_delta": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "allPixels": {
+    "file": "05 天气之子 · 云间放晴.psd",
+    "step": 1,
+    "n": 13996800,
+    "pixels": 4665600,
+    "nonIdenticalChannels": 0,
+    "max": 0,
+    "mae": 0
+  },
+  "sha256": {
+    "05 天气之子 · 云间放晴.psd": "e59ce202f84c864cccc9af492bc4e46f6476e066bfb8953d27a8dc082b650807",
+    "05 天气之子 · 云间放晴.png": "8f41b20aa10f5e6b7d937bb2f85355d807a3587abb1d1de97c73693056cca369"
+  }
+}

@@ -1,4 +1,48 @@
-# Keep only the named gallery exports alongside the SVG originals.
-!/image/00 九宫格.jpg
-!/image/0[1-9] *.png
-/fonts/
+# Keep thumbnails in Git. Ignore original artwork and local inputs.
+/assets/
+*.psd
+*.psb
+*.png
+*.jpg
+!/image/thumbs/*.jpg
+*.jpeg
+*.webp
+*.tif
+*.tiff
+*.avif
+*.gif
+*.ttf
+*.otf
+*.woff
+*.woff2
+*.zip
+*.7z
+*.rar
+
+# Working directories used by the poster build
+layers/
+proofs/
+/work/
+/inputs/
+
+# Python and Node.js
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+.npm/
+*.log
+
+# Machine-specific configuration
+.env
+.env.*
+!.env.example
+.npmrc
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store

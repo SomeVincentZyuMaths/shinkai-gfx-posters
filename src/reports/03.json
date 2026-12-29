@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "file": "03 你的名字 · 宫水三叶.psd",
+    "width": 2160,
+    "height": 2160,
+    "depth": 8,
+    "color_mode": 3,
+    "groups": 7,
+    "layers": 35,
+    "warnings": [],
+    "group_names": [
+      "07  乳剂",
+      "06  组纽 · 回声",
+      "05  题字 · Mitsuha",
+      "04  暮光 · 侧颜",
+      "03  宮水三葉 · 迎风",
+      "02  彗星 · 另一半",
+      "01  日落 · 云海"
+    ],
+    "types": {
+      "text": 0,
+      "smart": 4,
+      "vector_mask": 0,
+      "mask_record": 3
+    }
+  },
+  "preview": {
+    "size": [
+      2160,
+      2160
+    ],
+    "mode": "RGB",
+    "preview": {
+      "match": true,
+      "bounds": null,
+      "max_rgb_delta": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "allPixels": {
+    "file": "03 你的名字 · 宫水三叶.psd",
+    "step": 1,
+    "n": 13996800,
+    "pixels": 4665600,
+    "nonIdenticalChannels": 0,
+    "max": 0,
+    "mae": 0
+  },
+  "sha256": {
+    "03 你的名字 · 宫水三叶.psd": "f6668e574a769801871f4f12b2e1ab8cd270f94fc03e9de0fc6b1e1f051ee530",
+    "03 你的名字 · 宫水三叶.png": "5e74f3690bd2c6e8651c9286196099c989b5639fb96caa5fa4d7482944c5dbe6"
+  }
+}

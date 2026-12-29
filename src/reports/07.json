@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "file": "07 铃芽户缔 · 岩户铃芽.psd",
+    "width": 2160,
+    "height": 2160,
+    "depth": 8,
+    "color_mode": 3,
+    "groups": 7,
+    "layers": 35,
+    "warnings": [],
+    "group_names": [
+      "07  乳剂",
+      "06  风过 · 余晖",
+      "05  题字 · Suzume",
+      "04  天光 · 黄昏",
+      "03  岩戸鈴芽 · 回望",
+      "02  来风 · 彼岸花瓣",
+      "01  海岸 · 此岸与彼岸"
+    ],
+    "types": {
+      "text": 0,
+      "smart": 4,
+      "vector_mask": 0,
+      "mask_record": 3
+    }
+  },
+  "preview": {
+    "size": [
+      2160,
+      2160
+    ],
+    "mode": "RGB",
+    "preview": {
+      "match": true,
+      "bounds": null,
+      "max_rgb_delta": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "allPixels": {
+    "file": "07 铃芽户缔 · 岩户铃芽.psd",
+    "step": 1,
+    "n": 13996800,
+    "pixels": 4665600,
+    "nonIdenticalChannels": 0,
+    "max": 0,
+    "mae": 0
+  },
+  "sha256": {
+    "07 铃芽户缔 · 岩户铃芽.psd": "ffca434c64a85e744c54e271187249f014bdd971058acf9739af2b821ebd2f95",
+    "07 铃芽户缔 · 岩户铃芽.png": "09730041ebc6bc835c3809621454e10bcc26b29dda29e038c2e9385817d2c4c5"
+  }
+}

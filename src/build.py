@@ -1,60 +1,97 @@
-"""Build editable SVG files and a self-contained nine-panel contact sheet."""
+"""Recreate selected V3 PSDs and PNGs, checking the entire composite against each export."""
+
+import argparse
+import importlib
 import json
+import os
+import subprocess
+from contextlib import chdir
+from pathlib import Path
 
-from argparse import ArgumentParser
-from press import ROOT,common,DEFS,wrap,g,r,LETTERS,LETTER_FILE,FONTS
+from gallery import FILENAME, gallery
+from verify import digest, scripts, verify
 
-TITLES=['你的名字 · 立花泷','你的名字 · 黄昏之时','你的名字 · 宫水三叶',
-        '天气之子 · 天野阳菜','天气之子 · 云间放晴','天气之子 · 森岛帆高',
-        '铃芽户缔 · 岩户铃芽','铃芽户缔 · 常世之门','铃芽户缔 · 宗像草太']
-DEST=ROOT/'image'
+SOURCE = Path(__file__).resolve().parent
+COMPOSER = SOURCE / "compose.cjs"
+POSTERS = {
+    "01": "twilight.taki",
+    "02": "twilight.encounter",
+    "03": "twilight.mitsuha",
+    "04": "clearing.hina",
+    "05": "clearing.after_rain",
+    "06": "poster.make",
+    "07": "gates.suzume",
+    "08": "gates.doorway",
+    "09": "gates.souta",
+}
 
-def svg(title,content,side=4096,box=1000):
-    return wrap('svg',{'xmlns':'http://www.w3.org/2000/svg','xmlns:inkscape':'http://www.inkscape.org/namespaces/inkscape',
-        'width':side,'height':side,'viewBox':f'0 0 {box} {box}','stroke-linecap':'round','stroke-linejoin':'round'},
-        '<title>'+title+'</title>\n'+content)
 
-def panel(i):
-    common()
-    if i in (1,3):
-        from thread import portrait
-        content=portrait(i)
-    elif i in (4,6):
-        from rain import portrait
-        content=portrait(i)
-    elif i in (7,9):
-        from keys import portrait
-        content=portrait(i)
-    else:
-        from horizons import landscape
-        content=landscape(i)
-    body='<defs>\n'+''.join(DEFS)+'</defs>\n'+content
-    prefix=f'p{i}-'
-    return body.replace('id="','id="'+prefix).replace('url(#','url(#'+prefix)
+def check_inputs(folder, numbers):
+    source = json.loads((SOURCE / "sources.json").read_text("utf-8"))
+    errors = []
+    for name in sorted({key for n in numbers for key in source["posters"][n]}):
+        path = folder / name
+        if not path.is_file():
+            errors.append(f"Missing {path}")
+        elif digest(path) != source["inputs"][name]["sha256"]:
+            errors.append(f"SHA-256 mismatch for {path}")
+    if errors:
+        raise SystemExit("\n".join(errors))
 
-def main():
-    DEST.mkdir(parents=True,exist_ok=True)
-    parser = ArgumentParser(description=__doc__)
-    parser.add_argument('numbers',nargs='*',type=int,choices=range(1,10))
-    parser.add_argument('--lettering',action='store_true',help='Regenerate the bundled lettering from POSTER_FONTS')
+
+def build(inputs, output, numbers):
+    inputs, output = inputs.resolve(), output.resolve()
+    check_inputs(inputs, numbers)
+    gfx = scripts()
+    for required in (
+        COMPOSER,
+        gfx / "studio.cjs",
+        gfx / "verify.cjs",
+        gfx / "psd_info.py",
+        gfx / "proof.py",
+    ):
+        if not required.is_file():
+            raise SystemExit(f"Missing {required}")
+    if output.exists() and (not output.is_dir() or any(output.iterdir())):
+        raise SystemExit(f"Use a new or empty output directory to preserve existing files: {output}")
+    os.environ["PROOF_SIZE"] = "2160"
+    reports = output / "reports"
+    reports.mkdir(parents=True, exist_ok=True)
+    env = dict(
+        os.environ, ARTOUT=str(output), LAYERROOT=str(output / "layers"), GFX_SCRIPTS=str(gfx), DRAFT="0"
+    )
+    for n in numbers:
+        module, attr = POSTERS[n].split(".")
+        render = getattr(importlib.import_module(module), attr)
+        layers = output / "layers" / n
+        with chdir(inputs):
+            render(layers)
+        layout = layers / "layout.json"
+        title = json.loads(layout.read_text("utf-8"))["title"]
+        if not title.startswith(n + " "):
+            raise ValueError(f"Expected {n}, got {title}")
+        subprocess.run(["node", COMPOSER, n], env=env, cwd=output, check=True)
+        report = verify(output / f"{title}.psd", output / f"{title}.png", layout)
+        result = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
+        (reports / f"{n}.json").write_text(result, encoding="utf-8")
+        if list(numbers) == ["06"]:
+            (output / "report.json").write_text(result, encoding="utf-8")
+        print(f"Verified {title} / {report['allPixels']['pixels']:,} pixels", flush=True)
+    if set(numbers) == set(POSTERS):
+        gallery(output, output / FILENAME)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("inputs", type=Path, help="Local files from src/sources.json")
+    parser.add_argument("output", type=Path, help="New or empty build directory")
+    parser.add_argument(
+        "posters",
+        nargs="*",
+        help="Numbers 01–09. Default 06 for compatibility. Use all to build the series.",
+    )
     args = parser.parse_args()
-    nums = sorted(set(args.numbers)) or list(range(1,10))
-    if args.lettering:
-        if len(nums)!=9: parser.error('Rebuild lettering for all nine panels together')
-        if not FONTS.is_dir(): parser.error('Set POSTER_FONTS to a directory containing the five TTF files')
-        LETTERS.clear()
-    tiles=[r(0,0,3048,3048,'#fff9e9'),'<defs><clipPath id="square"><rect width="1000" height="1000"/></clipPath></defs>']
-    for i in nums:
-        name=f'{i:02} '+TITLES[i-1]
-        body=panel(i)
-        (DEST/(name+'.svg')).write_text(svg(name,body),encoding='utf8',newline='\n')
-        x,y=(i-1)%3*1012+12,(i-1)//3*1012+12
-        tiles.append(g(body,f'translate({x} {y})',clip='square',label=name))
-        print(name)
-    if args.lettering:
-        LETTER_FILE.parent.mkdir(parents=True,exist_ok=True)
-        LETTER_FILE.write_text(json.dumps(LETTERS,ensure_ascii=False,indent=2)+'\n',encoding='utf8',newline='\n')
-    if nums==list(range(1,10)):
-        (DEST/'00 九宫格.svg').write_text(svg('三部电影 · 九张矢量海报',''.join(tiles),12192,3048),encoding='utf8',newline='\n')
-
-if __name__=='__main__':main()
+    numbers = list(POSTERS) if args.posters == ["all"] else list(dict.fromkeys(args.posters or ["06"]))
+    if set(numbers) - set(POSTERS):
+        parser.error("Expected 01 through 09, or all")
+    build(args.inputs, args.output, numbers)

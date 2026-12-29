@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "file": "04 天气之子 · 天野阳菜.psd",
+    "width": 2160,
+    "height": 2160,
+    "depth": 8,
+    "color_mode": 3,
+    "groups": 7,
+    "layers": 35,
+    "warnings": [],
+    "group_names": [
+      "07  乳剂",
+      "06  晴女 · 逆风",
+      "05  题字 · Hina",
+      "04  艳阳 · 迎光",
+      "03  天野陽菜 · 雨过",
+      "02  细雨 · 抬升",
+      "01  日光 · 雨后的东京"
+    ],
+    "types": {
+      "text": 0,
+      "smart": 4,
+      "vector_mask": 0,
+      "mask_record": 3
+    }
+  },
+  "preview": {
+    "size": [
+      2160,
+      2160
+    ],
+    "mode": "RGB",
+    "preview": {
+      "match": true,
+      "bounds": null,
+      "max_rgb_delta": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "allPixels": {
+    "file": "04 天气之子 · 天野阳菜.psd",
+    "step": 1,
+    "n": 13996800,
+    "pixels": 4665600,
+    "nonIdenticalChannels": 0,
+    "max": 0,
+    "mae": 0
+  },
+  "sha256": {
+    "04 天气之子 · 天野阳菜.psd": "f9aea9b851f7e8f7d8ea1a53a2c67170f0d1b75a3f1490aaa4bb96e7083d3cd0",
+    "04 天气之子 · 天野阳菜.png": "db8a78f2e682969861dc2e36507e416ce7b7c303204de0316acd51fe9c0a11ee"
+  }
+}

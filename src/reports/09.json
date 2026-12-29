@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "file": "09 铃芽户缔 · 宗像草太.psd",
+    "width": 2160,
+    "height": 2160,
+    "depth": 8,
+    "color_mode": 3,
+    "groups": 7,
+    "layers": 38,
+    "warnings": [],
+    "group_names": [
+      "07  乳剂",
+      "06  来风 · 余香",
+      "05  题字 · Souta",
+      "04  晚风 · 海面反射",
+      "03  宗像草太 · 海边",
+      "02  来风 · 彼岸花瓣",
+      "01  海岸 · 此岸与彼岸"
+    ],
+    "types": {
+      "text": 0,
+      "smart": 4,
+      "vector_mask": 0,
+      "mask_record": 3
+    }
+  },
+  "preview": {
+    "size": [
+      2160,
+      2160
+    ],
+    "mode": "RGB",
+    "preview": {
+      "match": true,
+      "bounds": null,
+      "max_rgb_delta": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "allPixels": {
+    "file": "09 铃芽户缔 · 宗像草太.psd",
+    "step": 1,
+    "n": 13996800,
+    "pixels": 4665600,
+    "nonIdenticalChannels": 0,
+    "max": 0,
+    "mae": 0
+  },
+  "sha256": {
+    "09 铃芽户缔 · 宗像草太.psd": "635bec2144ca082fef6c211a3a0ca47a2c7f63e47f26b21b1b5785e97963fbd0",
+    "09 铃芽户缔 · 宗像草太.png": "2c1dfccbb60aeb62ac473f1a5870bc84dfec830a2df3877afe26d6ca8ceb7c0d"
+  }
+}

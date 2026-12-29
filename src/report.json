@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "file": "06 天气之子 · 森岛帆高.psd",
+    "width": 2160,
+    "height": 2160,
+    "depth": 8,
+    "color_mode": 3,
+    "groups": 7,
+    "layers": 44,
+    "warnings": [],
+    "group_names": [
+      "07  乳剂",
+      "06  天台 · 湿润的风",
+      "05  题字 · 风起",
+      "04  晴间 · 逆光",
+      "03  风与日光 · 人物受光",
+      "02  迎风 · 森嶋帆高",
+      "01  台风过境 · 东京"
+    ],
+    "types": {
+      "text": 0,
+      "smart": 4,
+      "vector_mask": 0,
+      "mask_record": 3
+    }
+  },
+  "preview": {
+    "size": [
+      2160,
+      2160
+    ],
+    "mode": "RGB",
+    "preview": {
+      "match": true,
+      "bounds": null,
+      "max_rgb_delta": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "allPixels": {
+    "file": "06 天气之子 · 森岛帆高.psd",
+    "step": 1,
+    "n": 13996800,
+    "pixels": 4665600,
+    "nonIdenticalChannels": 0,
+    "max": 0,
+    "mae": 0
+  },
+  "sha256": {
+    "06 天气之子 · 森岛帆高.psd": "80d76edd08a66db0bb0385d619174446b4036034d9f985c5ef993dc7ce68bc36",
+    "06 天气之子 · 森岛帆高.png": "7e63a8038f38b5482220de6ee5d2e77377d4c86e0c3c7f7372eac81e362a0899"
+  }
+}

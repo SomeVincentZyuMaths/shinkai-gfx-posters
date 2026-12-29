@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "file": "02 你的名字 · 黄昏之时.psd",
+    "width": 2160,
+    "height": 2160,
+    "depth": 8,
+    "color_mode": 3,
+    "groups": 7,
+    "layers": 34,
+    "warnings": [],
+    "group_names": [
+      "07  乳剂",
+      "06  空中的余火",
+      "05  题字 · 君の名は。",
+      "04  光线 · 黄昏",
+      "03  山巅 · 再会",
+      "02  分离的星轨",
+      "01  天顶 · 入夜"
+    ],
+    "types": {
+      "text": 0,
+      "smart": 4,
+      "vector_mask": 0,
+      "mask_record": 3
+    }
+  },
+  "preview": {
+    "size": [
+      2160,
+      2160
+    ],
+    "mode": "RGB",
+    "preview": {
+      "match": true,
+      "bounds": null,
+      "max_rgb_delta": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "allPixels": {
+    "file": "02 你的名字 · 黄昏之时.psd",
+    "step": 1,
+    "n": 13996800,
+    "pixels": 4665600,
+    "nonIdenticalChannels": 0,
+    "max": 0,
+    "mae": 0
+  },
+  "sha256": {
+    "02 你的名字 · 黄昏之时.psd": "22a5523a418193f97382bc221e605f1c801b422129e37c548152a7178857dd6c",
+    "02 你的名字 · 黄昏之时.png": "e174e2f72e40d5b63185e774ba114968a63dada825da5513886a4e1013621b26"
+  }
+}

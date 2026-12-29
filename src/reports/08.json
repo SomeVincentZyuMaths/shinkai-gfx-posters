@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "file": "08 铃芽户缔 · 常世之门.psd",
+    "width": 2160,
+    "height": 2160,
+    "depth": 8,
+    "color_mode": 3,
+    "groups": 7,
+    "layers": 39,
+    "warnings": [],
+    "group_names": [
+      "07  乳剂",
+      "06  题字 · すずめの戸締まり",
+      "05  水镜 · 倒影",
+      "04  铃芽 · 门的另一边",
+      "03  门扉 · 门槛",
+      "02  门内 · 天边的落日",
+      "01  废墟 · 夜色"
+    ],
+    "types": {
+      "text": 0,
+      "smart": 6,
+      "vector_mask": 0,
+      "mask_record": 7
+    }
+  },
+  "preview": {
+    "size": [
+      2160,
+      2160
+    ],
+    "mode": "RGB",
+    "preview": {
+      "match": true,
+      "bounds": null,
+      "max_rgb_delta": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "allPixels": {
+    "file": "08 铃芽户缔 · 常世之门.psd",
+    "step": 1,
+    "n": 13996800,
+    "pixels": 4665600,
+    "nonIdenticalChannels": 0,
+    "max": 0,
+    "mae": 0
+  },
+  "sha256": {
+    "08 铃芽户缔 · 常世之门.psd": "98a303cb8a45fd59c102fccf11c1a827cefa636b06fe6445d54ca393ae3b2861",
+    "08 铃芽户缔 · 常世之门.png": "6dd92093e4c7d147a3432267a875592dfc4c131a0e526501a4de44478c021e0d"
+  }
+}

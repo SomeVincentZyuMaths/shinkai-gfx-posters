@@ -1,69 +1,87 @@
-# 光影重绘 · 新海诚三部曲 V2
+# 从黄昏到常世 · V3
 
-九张矢量海报，沿用 [V1](../v1/README.md) 的构图、视线和字标位置。打开本地的 [对比.html](对比.html)，从三叶回头的近景开始。拖动分界线，左边看 V1 的 1800 像素原稿，右边看浏览器直接绘制的 SVG。用数字键 1–9 切换作品，双击画面切换取景。
+泷和三叶隔着红绳回望，阳菜和帆高在云隙下牵手。最后一排，铃芽和草太之间只剩一道向晚霞敞开的门。
 
-[打开矢量九宫格](image/00%20九宫格.svg) · [查看 6096 × 6096 预览](image/00%20九宫格.jpg) · [全部单图](image/)
+[![九宫格，第一排为《你的名字》，第二排为《天气之子》，第三排为《铃芽户缔》](image/thumbs/00.jpg)](https://github.com/SomeVincentZyuMaths/shinkai-gfx-posters/releases/download/assets-v3/image-00-grid.jpg)
 
-[![从上到下依次为你的名字、天气之子和铃芽户缔。每部电影的两张肖像之间是一张双人场景。](image/00%20九宫格.jpg)](image/00%20九宫格.svg)
+[下载九宫格原图](https://github.com/SomeVincentZyuMaths/shinkai-gfx-posters/releases/download/assets-v3/image-00-grid.jpg) · [打开动态画廊](https://somevincentzyumaths.github.io/shinkai-gfx-posters/) · [逐张评审](src/review.md) · [素材索引](src/sources.json) · [制作源码](src/)
 
-| 作品 | 矢量稿 | 4096 × 4096 | 放大看 |
-| --- | --- | --- | --- |
-| 01 你的名字 · 立花泷 | [SVG](image/01%20你的名字%20·%20立花泷.svg) | [PNG](image/01%20你的名字%20·%20立花泷.png) | 顺着刘海看近眼和远眼的透视，再看领带和校徽。 |
-| 02 你的名字 · 黄昏之时 | [SVG](image/02%20你的名字%20·%20黄昏之时.svg) | [PNG](image/02%20你的名字%20·%20黄昏之时.png) | 看相隔半幅的两次回头，夕阳压在山脊上。 |
-| 03 你的名字 · 宫水三叶 | [SVG](image/03%20你的名字%20·%20宫水三叶.svg) | [PNG](image/03%20你的名字%20·%20宫水三叶.png) | 放大两只眼睛，再沿鬓发看到耳边的红绳。 |
-| 04 天气之子 · 天野阳菜 | [SVG](image/04%20天气之子%20·%20天野阳菜.svg) | [PNG](image/04%20天气之子%20·%20天野阳菜.png) | 看左右眼的冷暖差别和云层前的水滴。 |
-| 05 天气之子 · 云间放晴 | [SVG](image/05%20天气之子%20·%20云间放晴.svg) | [PNG](image/05%20天气之子%20·%20云间放晴.png) | 日晕从两人身后经过，亮边沿着衣领和背包落下。 |
-| 06 天气之子 · 森岛帆高 | [SVG](image/06%20天气之子%20·%20森岛帆高.svg) | [PNG](image/06%20天气之子%20·%20森岛帆高.png) | 雨丝让开眼角，侧脸、泪珠和创可贴有独立轮廓。 |
-| 07 铃芽户缔 · 岩户铃芽 | [SVG](image/07%20铃芽户缔%20·%20岩户铃芽.svg) | [PNG](image/07%20铃芽户缔%20·%20岩户铃芽.png) | 看交叉发夹、虹膜亮点和撕纸边的钥匙。 |
-| 08 铃芽户缔 · 常世之门 | [SVG](image/08%20铃芽户缔%20·%20常世之门.svg) | [PNG](image/08%20铃芽户缔%20·%20常世之门.png) | 看门把上的手、三脚椅和门槛边的大臣。 |
-| 09 铃芽户缔 · 宗像草太 | [SVG](image/09%20铃芽户缔%20·%20宗像草太.svg) | [PNG](image/09%20铃芽户缔%20·%20宗像草太.png) | 看眼下的小痣和发束边缘的金光。 |
+## 看原图
 
-## 哪些细节重新画过
+点缩略图或「下载原图」获取 **2160 × 2160 PNG**。看发丝、瞳孔和手指时，建议用原图的 100% 视图。九宫格由[拼版脚本](src/gallery.py)按编号排列，保留单张尺寸，四周与图间各留 24 像素米白边，成品为 6576 × 6576 JPEG。仓库只保存轻量缩略图，原图与动态画廊使用的歌曲统一放在 [assets-v3 Release](https://github.com/SomeVincentZyuMaths/shinkai-gfx-posters/releases/tag/assets-v3)。
 
-六张肖像用手写的 SVG 贝塞尔曲线重画脸型、眼睑、虹膜、发束、手和服装。眼睛里的高光、发梢的反光、字标与前景光效可以分别修改。三张双人场景也补了人物路径，包括天台上的背影和门内的两个人。成图没有经过生成式生图、超分或锐化处理。
+| 《你的名字》 | 《天气之子》 | 《铃芽户缔》 |
+| :---: | :---: | :---: |
+| [![01 立花泷](image/thumbs/01.jpg)](https://github.com/SomeVincentZyuMaths/shinkai-gfx-posters/releases/download/assets-v3/image-01.png) | [![04 天野阳菜](image/thumbs/04.jpg)](https://github.com/SomeVincentZyuMaths/shinkai-gfx-posters/releases/download/assets-v3/image-04.png) | [![07 岩户铃芽](image/thumbs/07.jpg)](https://github.com/SomeVincentZyuMaths/shinkai-gfx-posters/releases/download/assets-v3/image-07.png) |
+| [01 下载原图](https://github.com/SomeVincentZyuMaths/shinkai-gfx-posters/releases/download/assets-v3/image-01.png) · [布局](src/layouts/01.json) · [报告](src/reports/01.json) | [04 下载原图](https://github.com/SomeVincentZyuMaths/shinkai-gfx-posters/releases/download/assets-v3/image-04.png) · [布局](src/layouts/04.json) · [报告](src/reports/04.json) | [07 下载原图](https://github.com/SomeVincentZyuMaths/shinkai-gfx-posters/releases/download/assets-v3/image-07.png) · [布局](src/layouts/07.json) · [报告](src/reports/07.json) |
+| [![02 黄昏之时](image/thumbs/02.jpg)](https://github.com/SomeVincentZyuMaths/shinkai-gfx-posters/releases/download/assets-v3/image-02.png) | [![05 云间放晴](image/thumbs/05.jpg)](https://github.com/SomeVincentZyuMaths/shinkai-gfx-posters/releases/download/assets-v3/image-05.png) | [![08 常世之门](image/thumbs/08.jpg)](https://github.com/SomeVincentZyuMaths/shinkai-gfx-posters/releases/download/assets-v3/image-08.png) |
+| [02 下载原图](https://github.com/SomeVincentZyuMaths/shinkai-gfx-posters/releases/download/assets-v3/image-02.png) · [布局](src/layouts/02.json) · [报告](src/reports/02.json) | [05 下载原图](https://github.com/SomeVincentZyuMaths/shinkai-gfx-posters/releases/download/assets-v3/image-05.png) · [布局](src/layouts/05.json) · [报告](src/reports/05.json) | [08 下载原图](https://github.com/SomeVincentZyuMaths/shinkai-gfx-posters/releases/download/assets-v3/image-08.png) · [布局](src/layouts/08.json) · [报告](src/reports/08.json) |
+| [![03 宫水三叶](image/thumbs/03.jpg)](https://github.com/SomeVincentZyuMaths/shinkai-gfx-posters/releases/download/assets-v3/image-03.png) | [![06 森岛帆高](image/thumbs/06.jpg)](https://github.com/SomeVincentZyuMaths/shinkai-gfx-posters/releases/download/assets-v3/image-06.png) | [![09 宗像草太](image/thumbs/09.jpg)](https://github.com/SomeVincentZyuMaths/shinkai-gfx-posters/releases/download/assets-v3/image-09.png) |
+| [03 下载原图](https://github.com/SomeVincentZyuMaths/shinkai-gfx-posters/releases/download/assets-v3/image-03.png) · [布局](src/layouts/03.json) · [报告](src/reports/03.json) | [06 下载原图](https://github.com/SomeVincentZyuMaths/shinkai-gfx-posters/releases/download/assets-v3/image-06.png) · [布局](src/layouts/06.json) · [报告](src/reports/06.json) | [09 下载原图](https://github.com/SomeVincentZyuMaths/shinkai-gfx-posters/releases/download/assets-v3/image-09.png) · [布局](src/layouts/09.json) · [报告](src/reports/09.json) |
 
-背景部分从 V1 的分层 PSD 选取场景，经 VTracer 分色拟合为路径。三张双人场景的底稿保留人物的大致色块，精细轮廓和五官另画在上层。云层、树木和楼群在高倍率下能看到色块边界。原稿里模糊的表情、手指与暗部细节按画面重新判断，和电影原画有出入。
+每份 PSD 有 7 个组，9 份合计 324 层、38 个智能对象和 31 个蒙版。同名 PSD 保存在本地 `assets/psd/`，共约 685.5 MiB，不进入 Git。
 
-每份 SVG 都能单独打开。字标已经转成路径，文件里没有嵌入位图，也不依赖外部字体。支持 Inkscape 图层的编辑器可以识别每张的 5 至 8 个分组。九宫格的九个顶层分组各放一张海报。PNG 和 JPG 均由 SVG 直接渲染，V1 的 PSD 没有被覆盖。
+## 三行画面的来路
 
-## 离线重建 SVG
+**《你的名字》 · 黄昏**　[泷、山巅和三叶](src/twilight.py)共用一片暮色。两侧各留一道彗尾，在中间分成两色。红绳的明暗沿着绳身起伏，近处稍微失焦。人物眼白和虹膜反光分别调色，远景收弱腿前的横向光束，让两人相触的手先被看见。
 
-从项目根目录运行。当前九张的场景路径和 15 组字标轮廓已经保存在 [plates/](plates/)，重建原版 SVG 只需要 Python 标准库。制作时用的是 Python 3.13.11。
+**《天气之子》 · 放晴**　[阳菜和天台](src/clearing.py)沿用[迎风的帆高](src/poster.py)的天空和楼群配色。阳菜水平翻转朝向中间，原帧上缘裁掉的少量头发用邻近发色延展。握手和护栏取自同一镜头，破云日光来自另外两幅画面。[前后景](src/weather.py)将近处的叶片、黄花与远处的雨滴分开，给风留出方向。
 
-```powershell
-python -B v2/src/build.py
-```
+**《铃芽户缔》 · 星夜**　[铃芽、门和草太](src/gates.py)用同一段海面和星空相互呼应。门框、藤蔓、门内夕阳、门外废墟和水面分开合成。草太的脸和发束取自 `z17.jpg`，肩线拼接同镜头宽幅剧照 `z23.png` 的下部。单独调整眼白、虹膜和发丝，保留背光里的泪痣。
 
-只改一张时可以传编号，例如 `python -B v2/src/build.py 3`。单张命令只更新对应 SVG。修改完成后再运行一次全套构建，确保九宫格与单张同步。构建和导出会覆盖同名文件，直接用矢量编辑器改过的版本请另存一份。
+### 人物如何保持清楚
 
-| 修改位置 | 文件 |
-| --- | --- |
-| 泷、三叶、组纽和纸月 | [thread.py](src/thread.py) |
-| 阳菜、帆高、水滴和雨丝 | [rain.py](src/rain.py) |
-| 铃芽、草太、撕纸和钥匙 | [keys.py](src/keys.py) |
-| 黄昏、天台、常世之门里的双人场景 | [horizons.py](src/horizons.py) |
-| 眼睛、渐变、裁剪和字形 | [press.py](src/press.py) |
-| 标题、画幅、文件名和九宫格 | [build.py](src/build.py) |
+06 保留试作定稿。先从 1920 × 1072 的截图 `r3007.jpg` 中取 894 × 894 的区域，用[人物选区](src/cut.py)分离帆高的头发、领口和肩线，留下脸颊上的擦痕。另八张在[通用合成函数](src/series.py)中沿选区内外取样，估计轮廓像素被人物覆盖的比例。
 
-绘图使用 1000 × 1000 的坐标系。例如三叶的近眼在 `mitsuha()` 里，修改 `iris(720,358,18.4,27.4,19)` 的前两项会移动虹膜，接下来的两项控制半径，最后一项控制角度。眼睑轮廓是相邻的路径。
+放大后，[局部清晰度处理](src/refine.py)沿线条方向平滑，在眼睑、虹膜、嘴角或手指处增强小范围对比。仍可在帆高的眼白下缘和下颌看到柔边。分辨率表示成品尺寸，受原始素材限制的细节不会全部恢复。全套使用本地像素分层合成，未使用 ImageGen 或 SVG。
 
-## 导出与核对
+## 在 Photoshop 里拆层
 
-[依赖版本](requirements.txt)包含导出与可选的底稿制作工具。下列命令从项目根目录运行。也可以使用已有的 Python 环境。
+- **看人物校色。** 打开人物组，先隐藏可见的人物智能对象，再打开同组的「原片 · 关闭校色时参考」。06 的人物在第 02 组，08 在第 04 组，其余都在第 03 组。参考层已按构图裁切和对齐。
+- **调受光。** 06 的第 03 组控制发梢与衣肩受光。大部分其他作品把人物边光、脸颊与空气光放在第 04 组。发丝的轮廓蒙版和光效分层保存，移动人物时记得一起检查边光位置。
+- **改字。** 题字是独立像素层。可以隐藏原字并新建文字层，也可以在对应源码里修改 `lettering`、`movie_title` 或 06 的 `type_layers`。08 的第 06 组同时含花瓣、星芒和题字，只去字时隐藏「月白」和「题字 · 暗部衬底」两层。其余作品的题字都在第 05 组。
+- **移动门。** 08 的第 03 组是门，第 04 组是铃芽。第 05 组的倒影由门前的画面取样再叠加波纹，导出后是单独的像素层。挪动门或人物时，倒影也需要手动对齐或重新构建。
+
+## 从本地素材重建
+
+[素材索引](src/sources.json)的 `posters` 列出每张图的依赖，`inputs` 对应文件名、用途、链接和 SHA-256。整套需要 21 份画面素材和 2 个字体文件，单独做 06 只需 6 幅画面和 2 个字体。请将有权使用的文件按索引命名，平放在输入目录。构建会先校验所选输入，缺失或哈希不符时列出文件名。脚本不会自动下载素材。
+
+从仓库根目录运行。这里使用 Python 3.13.11、Node.js 24.23.0 和 [GFX Studio v1.0.0](https://github.com/SomeVincentZyuMaths/gfx-studio-skill/tree/v1.0.0) 的脚本。依赖版本见 [Python 清单](requirements.txt) 和 [Node 锁文件](package-lock.json)。只需让当前进程找到脚本，无需全局安装 Skill。
 
 ```powershell
-uv run --no-project --with-requirements v2/requirements.txt python -B v2/src/export.py
-uv run --no-project --with-requirements v2/requirements.txt python -B v2/src/verify.py
+$work = 'D:\temp\codex\shinkai-v3-rebuild'
+$inputs = Join-Path $work 'inputs'
+New-Item -ItemType Directory -Force -Path $inputs | Out-Null
+$env:GFX_SCRIPTS = '<gfx-studio/scripts 的本地路径>'
+$env:NODE_PATH = Join-Path $work 'node_modules'
+$env:PYTHONDONTWRITEBYTECODE = '1'
+$env:PYTHONUTF8 = '1'
+
+uv venv --python 3.13 "$work/py"
+$python = Join-Path $work 'py/Scripts/python.exe'
+uv pip install --python $python -r requirements.txt
+Copy-Item -LiteralPath 'package.json','package-lock.json' -Destination $work
+npm ci --prefix $work
+
+# 备齐 $inputs 中的素材后，运行全套构建。每次使用空目录或新目录。
+& $python src/build.py $inputs "$work/series" all
+# 如只做第三行或只做帆高，可改用以下命令之一。
+# & $python src/build.py $inputs "$work/suzume" 07 08 09
+# & $python src/build.py $inputs "$work/hodaka" 06
 ```
 
-[导出脚本](src/export.py)支持按编号导出，0 代表九宫格。[校验脚本](src/verify.py)检查 XML、画布尺寸、图层、路径引用、位图与外部依赖、单张与九宫格的一致性，以及预览图的尺寸和透明度。加上 `--render` 会重新渲染并逐文件比较导出结果。压缩库版本不同可能改变文件字节。
+[构建脚本](src/build.py)按编号生成 `layers/编号/` 下的图层、蒙版和布局，复用 [V1 导出器](src/compose.cjs) 写出 PNG 和 PSD，将校验结果保存到 `reports/`。省略编号仍只构建 06。旧的 [06 布局](src/layout.json) 和 [06 报告](src/report.json) 入口保留。
 
-## 可选的底稿制作
+## 验证与素材权利
 
-- **替换字标**　将 [V1 素材索引](../v1/src/sources.json) 里的五个 TTF 文件按索引命名，核对 SHA-256 后把环境变量 `POSTER_FONTS` 指向该目录。用装好依赖的 Python 运行 `python -B v2/src/build.py --lettering`。fontTools 和 HarfBuzz 负责排字与轮廓转换。更新完成后可清除这个环境变量，继续用离线轮廓。
-- **从 V1 重新分色**　把原始九份 PSD 放入 `v1/assets/psd/`，文件名以两位编号和空格或短横线开头。按照 [V1 制作记录](../v1/src/record.md) 在 `v1/` 内准备 Node 依赖、`NODE_PATH` 和 `GFX_SCRIPTS`，再回到仓库根目录运行 `python -B v2/src/trace.py`。[图层选择脚本](src/read-plate.cjs)只读取 PSD。可将 `POSTER_PLATES` 指向其他目录试验不同分色参数。需要使用项目内置路径时请清除该变量。
-- **本地对比页**　直接双击 `v2/对比.html`，保留仓库中的 `v2/image/` 和 `v1/image/`。网页无需服务器或网络。GitHub 文件预览不执行交互脚本。
+[校验脚本](src/verify.py)核对组名、层数、智能对象与蒙版，再比较 PSD 图层合成、内嵌预览和 PNG。每张检查 4,665,600 个像素，9 张共 41,990,400 个像素，RGB 通道最大差值为 0。仅使用索引内的 23 个文件，在独立目录从头重建后，九张 PNG 和九宫格的 SHA-256 均与定稿一致。智能对象标识可能随导出改变，重建的 PSD 以布局和合成像素为准。尚未在 Photoshop 中实机检查。
 
-## 版权和素材
+电影画面来自电影官网、发行方剧照、Animation Screencaps 收录的截图与 TMDB 画面，逐项地址见[素材索引](src/sources.json)。字体为 Pinyon Script Regular 和 Shippori Mincho SemiBold。PNG 和 PSD 含第三方电影素材，画面、人物、字体和工具的相关权利归原作者及各权利人所有。如需补充署名、更正来源或移除内容，请通过 [Issues](https://github.com/SomeVincentZyuMaths/shinkai-gfx-posters/issues/new) 联系。
 
-电影角色、官网宣传画、剧照、字形和工具的相关权利归各自原作者及权利人所有。本项目为非官方矢量重绘，未另附许可。来源、GFX 工具包署名和联系渠道见 [V1 的署名与联系说明](../v1/README.md#gfx-工具包与署名)。
+## 音乐、歌词与二创声明
+
+动态画廊随附《夢灯籠》《グランドエスケープ（TSAR remix）》《すずめ feat.十明》三首歌曲与对应歌词，文件和九张原图一并存放在 [assets-v3 Release](https://github.com/SomeVincentZyuMaths/shinkai-gfx-posters/releases/tag/assets-v3)，可用同一 Release 中的 `SHA256SUMS` 校验。音乐、歌词、电影画面、角色及字体的版权归原作者及权利人所有。本仓库为非官方粉丝二创习作，没有任何盈利，也不代表官方；如有侵权或需要补充署名，请通过 Issues 联系删除或修改。
+
+## 历史版本
+
+V1（分层合成）与 V2（矢量重绘）保存在更早的提交中，可分别查看 [v1.0.0](https://github.com/SomeVincentZyuMaths/shinkai-gfx-posters/tree/v1.0.0) 和 [v2.0.0](https://github.com/SomeVincentZyuMaths/shinkai-gfx-posters/tree/v2.0.0) 标签。
