@@ -206,17 +206,21 @@ function frame(dt){
     const farX=-.74*pan-1.56*x, farY=-.49*lift-1.16*y;
     const nearX=.43*pan+.78*x, nearY=.27*lift+.61*y;
 
-    // Scale margins cover the maximum travel even at full tilt.
-    place(l.sky,farX,farY,1.053+.017*push+zoom);
-    place(l.town,.42*farX,.4*farY,1.026+.02*push+zoom);
+    // 02's sky contains both silhouettes; 05's rooftop contains their legs.
+    // Move that plate with the portrait, keeping the original stacking order.
+    const duoBase=n===1?l.sky:n===4?l.town:null;
+    if(l.sky!==duoBase)place(l.sky,farX,farY,1.053+.017*push+zoom);
+    if(l.town!==duoBase)place(l.town,.42*farX,.4*farY,1.026+.02*push+zoom);
     place(l.comet,.78*farX-.64*wind,.72*farY+.42*wind,1.057+.017*push+zoom,.92+.077*gust);
     place(l.cord,.43*wind+.24*x,.63*gust+.3*y,1.027+.017*push+zoom);
     if(n===7){
       // One rigid transform keeps the hand, knob, sill and water aligned.
       place(l.gate,nearX,nearY,1.024+.026*push+zoom);
       water(o,t);
-    }else if(n===1||n===4){
-      place(l.actor,.56*nearX,.46*nearY,1.019+.021*push+zoom);
+    }else if(duoBase){
+      for(const layer of [duoBase,l.actor]){
+        place(layer,.56*nearX,.46*nearY,1.019+.021*push+zoom);
+      }
     }else{
       place(l.actor,nearX,nearY,1.03+.024*push+zoom);
     }
