@@ -8,7 +8,7 @@ const sharp = require('sharp');
 const {createCanvas,ImageData} = require('@napi-rs/canvas');
 ag.initializeCanvas(createCanvas, (w,h) => new ImageData(w,h));
 sharp.cache(false);
-const source = path.resolve(process.argv[2] || 'v3/assets/psd');
+const source = path.resolve(process.argv[2] || 'assets/psd');
 const folder = path.resolve(__dirname, '../site/art');
 const plans = {
   '01': {sky:6, comet:11, cord:13, actor:27, title:30, thread:32, glints:35},

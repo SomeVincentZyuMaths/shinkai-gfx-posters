@@ -1,4 +1,4 @@
-# Only the three original, synthesized soundscapes belong to the public site.
+# Local music and lyrics stay out of Git. Bundled songs live in the assets-v3 Release.
 *.mp3
 *.aac
 *.flac
@@ -9,9 +9,6 @@
 *.lrc
 *.srt
 *.vtt
-!/site/air/dusk.mp3
-!/site/air/rain.mp3
-!/site/air/tide.mp3
 !/site/art/*/*.webp
 !/site/favicon.png
 !/site/touch-icon.png

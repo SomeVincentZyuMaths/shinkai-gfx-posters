@@ -1,21 +1,17 @@
 import {icon} from './icons.js';
 import {initGallery, inView, stepView, changeView, showScene} from './gallery.js';
 import {base, movie, cuesFor, cueAt} from './lyrics.js';
+import {tracks} from './tracks.js';
 
 const $=id=>document.getElementById(id);
 const films=['你的名字。','天气之子','铃芽户缔'];
-const scenes=['黄昏之时','云间放晴','常世之门'];
-const durations=[96,108,102];
-const ambient=['dusk','rain','tide'].map((file,i)=>({
-  name:scenes[i],subtitle:'原创环境声',url:'./air/'+file+'.mp3',film:i,
-  cues:[],length:durations[i],ambient:true
-}));
-const slots=ambient.slice(), originals=new Map(), subtitles=new Map();
+const slots=tracks.map(item=>({...item,cues:item.cues.map(cue=>({...cue}))}));
+const originals=new Map(), subtitles=new Map();
 const accepted=/\.(mp3|wav|flac|m4a|aac|ogg|opus)$/i;
 const subtitle=/\.(lrc|srt)$/i;
 const modes=['loop','one','stop'], modeNames=['列表循环','单曲循环','顺序播放'];
 const lyricLabels=['关闭歌词','日文与中文','日文','中文','日文、罗马音与中文'];
-let current=0, player, tail=null, attenuation=1, fadeFrame=0, mode=0, language=1;
+let current=0, player, tail=null, attenuation=1, fadeFrame=0, mode=2, language=1;
 let seeking=false, cue=null, toastTimer, progressTimer, userSelected=false;
 const volume=()=>Number($('gain').value);
 let muted=false;
@@ -159,27 +155,21 @@ function songRow(item,i){
   choose.setAttribute('aria-current',String(i===current));
   choose.onclick=()=>{userSelected=true;select(i);$('panel').close()};
   row.append(choose);
-  if(!item.ambient){
-    const el=document.createElement('select');el.setAttribute('aria-label','关联电影');
-    films.forEach((name,f)=>el.add(new Option(name,String(f),false,f===item.film)));
-    el.onchange=()=>{
-      const j=Number(el.value), playing=slots[current];
-      [slots[i],slots[j]]=[slots[j],slots[i]];
-      for(const k of [i,j]){
-        if(slots[k].ambient)slots[k]=ambient[k];
-        slots[k].film=k;
-      }
-      const next=slots.indexOf(playing);
-      if(next===-1)select(current,!player.paused);else{current=next;updateInfo()}
-      renderList();
-    };
-    row.append(el);
-  }
+  const el=document.createElement('select');el.setAttribute('aria-label','关联电影');
+  films.forEach((name,f)=>el.add(new Option(name,String(f),false,f===item.film)));
+  el.onchange=()=>{
+    const j=Number(el.value), playing=slots[current];
+    [slots[i],slots[j]]=[slots[j],slots[i]];
+    for(const k of [i,j])slots[k].film=k;
+    const next=slots.indexOf(playing);
+    if(next===-1)select(current,!player.paused);else{current=next;updateInfo()}
+    renderList();
+  };
+  row.append(el);
   return row;
 }
 function renderList(){
   $('tracks').replaceChildren(...slots.map(songRow));
-  $('defaults').hidden=slots.every(s=>s.ambient);
 }
 function renderCaptions(){
   $('lyricModes').replaceChildren(...lyricLabels.map((label,k)=>{
@@ -222,8 +212,7 @@ async function ingest(files,local=false){
   const taken=new Set();
   for(const f of ordered){
     let i=movie(f.name);
-    if(i<0||taken.has(i))i=slots.findIndex((s,k)=>s.ambient&&!taken.has(k));
-    if(i<0)i=slots.findIndex((s,k)=>!taken.has(k));
+    if(i<0||taken.has(i))i=slots.findIndex((s,k)=>!taken.has(k));
     if(i<0)break;
     taken.add(i);
     const lyrics=Array.from(subtitles.get(base(f.name))?.values()||[]);
@@ -236,7 +225,7 @@ async function ingest(files,local=false){
     earliest=Math.min(earliest,i);imported++;if(cues.length)bound++;
   }
   for(const [i,item] of slots.entries()){
-    if(item.ambient||taken.has(i))continue;
+    if(taken.has(i))continue;
     if(words.some(f=>base(f.name)===item.key)){
       item.cues=await cuesFor(Array.from(subtitles.get(item.key).values()));
       if(item.cues.length)bound++;
@@ -290,12 +279,6 @@ $('panel').onclick=e=>{
   const b=$('panel').getBoundingClientRect();
   if(e.target===$('panel')&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))$('panel').close();
 };
-$('defaults').onclick=()=>{
-  const wasPlaying=!player.paused;
-  slots.splice(0,slots.length,...ambient);select(current,wasPlaying);$('panel').close();
-  for(const src of originals.values())if(src.startsWith('blob:'))URL.revokeObjectURL(src);
-  originals.clear();subtitles.clear();
-};
 for(const [click,input] of [['selectFiles','fileInput'],['selectFolder','folderInput']]){
   $(click).onclick=()=>$(input).click();
   $(input).onchange=e=>{$('panel').close();fromDevice(e.target.files);e.target.value=''};
@@ -331,4 +314,5 @@ document.addEventListener('keydown',e=>{
 });
 window.addEventListener('resize',captionLayout);
 document.addEventListener('visibilitychange',scheduleProgress);
+icon($('mode'),modes[mode],modeNames[mode]+'，点击切换播放模式');
 initGallery(chooseFilm,notice);select(0,false);loopback();

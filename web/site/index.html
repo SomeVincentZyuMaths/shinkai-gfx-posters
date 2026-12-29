@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob: https://github.com https://*.githubusercontent.com; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="theme-color" content="#090f22">
   <meta name="description" content="三部电影，九幅会呼吸的海报。一场从黄昏、晴雨到星夜的视听漫游。">
   <title>光と風の記憶 — 光与风的记忆</title>
@@ -45,11 +45,11 @@
   <footer class="player" aria-label="音乐播放器">
     <button class="now" id="library" aria-label="选择曲目">
       <span class="cover" aria-hidden="true"></span>
-      <span class="meta"><strong><span id="track">黄昏之时</span><i class="eq"><b></b><b></b><b></b><b></b></i></strong><span id="artist">你的名字。 · 原创环境声</span></span>
+      <span class="meta"><strong><span id="track">夢灯籠</span><i class="eq"><b></b><b></b><b></b><b></b></i></strong><span id="artist">你的名字。 · RADWIMPS</span></span>
     </button>
     <div class="controls">
       <div class="transport">
-        <button data-icon="loop" id="mode" aria-label="列表循环，点击切换播放模式"></button>
+        <button data-icon="stop" id="mode" aria-label="顺序播放，点击切换播放模式"></button>
         <button data-icon="prev" id="prev" aria-label="上一首"></button>
         <button data-icon="play" id="play" aria-label="播放"></button>
         <button data-icon="next" id="next" aria-label="下一首"></button>
@@ -57,8 +57,8 @@
       </div>
       <div class="scrub">
         <span id="clock">0:00</span>
-        <input aria-label="播放进度" id="seek" type="range" min="0" max="96" value="0" step="0.05">
-        <span id="length">1:36</span>
+        <input aria-label="播放进度" id="seek" type="range" min="0" max="132" value="0" step="0.05">
+        <span id="length">2:12</span>
       </div>
     </div>
     <div class="aux">
@@ -75,7 +75,6 @@
     <section id="songs" hidden>
       <div id="tracks"></div>
       <button class="secondary" id="openImport" data-icon="folder">选择本地文件</button>
-      <button class="secondary" id="defaults" hidden>切回原创环境声</button>
     </section>
     <section id="files" hidden>
       <p>选择音乐和同名歌词，也可以把它们一起拖到页面上。文件只在当前浏览器中播放，不会上传。</p>
@@ -96,7 +95,7 @@
       <p>黄昏的彗星、雨后天台的风、映在水里的门。每一行的两幅肖像之间，藏着一个共同的瞬间。</p>
       <p>点海报放大，在画面上滑动或用方向键切换。空格播放，Esc 返回。用风的图标可以让画面静止。</p>
       <p>手机上点「倾斜」，按提示允许访问运动与方向。以当前握姿为中心，轻轻转动手机就能看到前后景错开。再点一次关闭。方向数据只在本机使用。</p>
-      <p class="muted">《你的名字。》《天气之子》《铃芽户缔》非官方分层海报习作。人物与电影画面归各原作者和权利人所有。默认环境声为独立合成作品。可从设备导入音乐和歌词。</p>
+      <p class="muted">《你的名字。》《天气之子》《铃芽户缔》非官方分层海报与粉丝二创习作，没有任何盈利。人物、电影画面、随附音乐与歌词归各原作者和权利人所有；如有侵权请联系删除。也可以从设备导入自己的音乐和歌词。</p>
       <a href="https://github.com/SomeVincentZyuMaths/shinkai-gfx-posters" rel="noreferrer" target="_blank">制作记录与源代码 ↗</a>
     </section>
   </dialog>

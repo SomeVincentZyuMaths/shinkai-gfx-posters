@@ -13,8 +13,9 @@
 ## 看图和播放
 
 - 点海报或按数字键 1–9 放大并选择对应电影的声音。点单图或按 Esc 返回。在单图中滑动或用左右方向键翻页。九宫格中方向键切换曲目。
-- 播放键控制声音，默认等待用户操作。支持列表循环、单曲循环和顺序播放。切换播放中的曲目时约用 1.45 秒交叉淡化。
-- 公开版随附「黄昏之时」「云间放晴」「常世之门」三段独立合成的环境声。合成器见 [ambience.cjs](tools/ambience.cjs)，使用噪声、慢变泛音和钟声，无电影录音或采样。
+- 播放键控制声音，默认等待用户操作。支持列表循环、单曲循环和顺序播放，初始为顺序播放。切换播放中的曲目时约用 1.45 秒交叉淡化。
+- 随附三首电影歌曲，按电影顺序排列：《夢灯籠》《グランドエスケープ（TSAR remix）》《すずめ feat.十明》。音频与歌词预解析清单由 [tracks.cjs](tools/tracks.cjs) 生成。歌曲文件托管在 [assets-v3 Release](https://github.com/SomeVincentZyuMaths/shinkai-gfx-posters/releases/tag/assets-v3)，页面直接流式播放，不经过本地文件选择。
+- 随附音乐、歌词、电影画面与角色的版权归原作者及权利人所有。本项目为非官方粉丝二创，没有任何盈利，也不代表官方；如有侵权或需要补充署名，请通过 [Issues](https://github.com/SomeVincentZyuMaths/shinkai-gfx-posters/issues/new) 联系删除或修改。
 
 ## 使用自己的音乐
 
@@ -32,14 +33,12 @@
 node web/tools/preview.cjs --open
 ```
 
-默认只监听本机 `127.0.0.1:4717`，按 Ctrl+C 停止。检测到仓库下的 `v3/assets/music/` 和 `v3/assets/lyric/` 时，预览服务会列出本地曲目。也可以把环境变量 `GALLERY_MEDIA` 指向含有 `music/`、`lyric/` 的目录。添加 `--public` 可按公开版试听环境声。预览服务只提供静态页面和按编号读取的媒体，不能写入文件。
+默认只监听本机 `127.0.0.1:4717`，按 Ctrl+C 停止。检测到仓库下的 `assets/music/` 和 `assets/lyric/` 时，预览服务会列出本地曲目并优先使用本地文件；也可以把环境变量 `GALLERY_MEDIA` 指向含有 `music/`、`lyric/` 的目录。公开版则直接读取 Release 中的三首歌曲。预览服务只提供静态页面和按编号读取的媒体，不能写入文件。
 
 ## 图层和部署
 
 九张海报由 59 个透明或不透明的 WebP 图层组成。九宫格用 720 像素版，单张浏览时按需加载 1620 像素版。原始 PSD 的颗粒层只用于比对原稿。运行时不需要 PSD、字体、第三方 CDN 或外部播放器。
 
-如有对应的 V3 PSD 及项目的 Node 依赖，可用 `node web/tools/split.cjs path/to/psd` 重新拆层。脚本检查 PSD 合成结果与预览是否逐像素一致。三段环境声可用 Node.js 和含 libmp3lame 的 FFmpeg 运行 `node web/tools/ambience.cjs` 生成，改变编码环境时请复核音频后再更新摘要。
+如有对应的 PSD 及项目的 Node 依赖，可用 `node web/tools/split.cjs path/to/psd` 重新拆层。脚本检查 PSD 合成结果与预览是否逐像素一致。
 
-[部署工作流](../.github/workflows/pages.yml)只将 [stage.cjs](tools/stage.cjs) 核准的网页、图层和三段环境声送到 Pages。它会校验音频摘要。个人歌曲、字幕、PSD 和本地服务脚本不进入 Pages。请勿将个人媒体加入 Git。
-
-本项目是非官方海报习作，人物、电影画面和第三方素材的权利归各自权利人所有。若需更正署名或移除内容，请[联系维护者](https://github.com/SomeVincentZyuMaths/shinkai-gfx-posters/issues/new)。
+[部署工作流](../.github/workflows/pages.yml)只将 [stage.cjs](tools/stage.cjs) 核准的网页、图层和预解析歌词清单送到 Pages。音乐、原图和歌词源文件存放在 Release，不进入 Pages 制品。个人歌曲、字幕、PSD 和本地服务脚本不进入 Git。

@@ -2,7 +2,7 @@
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const {spawn}=require('node:child_process');
 const root=path.resolve(__dirname,'../site');
-const mediaDir=path.resolve(process.env.GALLERY_MEDIA||path.join(__dirname,'../../v3/assets'));
+const mediaDir=path.resolve(process.env.GALLERY_MEDIA||path.join(__dirname,'../../assets'));
 const plain=process.argv.includes('--public');
 const local=[];
 if(!plain)for(const dir of ['music','lyric']){
