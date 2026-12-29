@@ -1,3 +1,7 @@
+# SVG viewer exports and validation
+resvg-py==0.6.0
 Pillow==13.0.0
-numpy==2.5.5
-aggdraw==1.5.0
+# Optional. Only needed when replacing the scene plates or typesetting new names.
+vtracer==1.1.0
+fonttools==4.69.1
+uharfbuzz==0.57.0

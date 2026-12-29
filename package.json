@@ -1,9 +1,0 @@
-{
-  "name": "shinkai-gfx-posters",
-  "private": true,
-  "dependencies": {
-    "@napi-rs/canvas": "0.1.100",
-    "ag-psd": "34.2.6",
-    "sharp": "0.35.6"
-  }
-}
